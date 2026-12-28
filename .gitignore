@@ -9,3 +9,5 @@ dist_portable/
 .env*
 .idea/
 .vscode/
+.codegraph/
+AGENTS.md

@@ -8,7 +8,7 @@ Dshell 是一款现代化的一体化运维终端客户端，基于 **Rust + Tau
 
 集成了 SSH / 串口 / Telnet 终端、SFTP 文件管理、Docker 容器管理、MySQL / PostgreSQL / Redis 数据库操作、AI 运维助手、端口转发、ZMODEM 传输等运维全场景能力。
 
-![Dshell 欢迎页（深色主题）](./docs/screenshots/welcome-dark.png)
+![Dshell 实连接会话：终端 + SFTP 文件管理 + AI 助手](./docs/screenshots/live-session.png)
 
 
 ## 架构
@@ -247,6 +247,10 @@ npm run build                # tsc 类型检查 + vite build → dist/
 ```
 
 ## 界面预览
+
+**深色主题**
+
+![深色主题欢迎页](./docs/screenshots/welcome-dark.png)
 
 **设置 · 主题选择**
 

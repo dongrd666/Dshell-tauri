@@ -8,7 +8,7 @@ Dshell is a modern all-in-one DevOps terminal client, built with **Rust + Tauri 
 
 It covers the full range of DevOps scenarios: SSH / Serial / Telnet terminals, SFTP file management, Docker container management, MySQL / PostgreSQL / Redis database operations, an AI DevOps assistant, port forwarding, ZMODEM transfer and more.
 
-![Dshell welcome page (dark theme)](./docs/screenshots/welcome-dark.png)
+![Dshell live session: terminal, SFTP file browser and AI assistant](./docs/screenshots/live-session.png)
 
 
 ## Architecture
@@ -248,6 +248,10 @@ npm run build                # tsc type check + vite build → dist/
 ```
 
 ## UI Preview
+
+**Dark theme**
+
+![Welcome page in dark theme](./docs/screenshots/welcome-dark.png)
 
 **Settings · Theme picker**
 

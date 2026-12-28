@@ -31,4 +31,10 @@ jobs:
           releaseBody: 'Dshell v__VERSION__ Windows builds (NSIS installer and portable exe).'
           releaseDraft: false
           prerelease: false
-          args: --bundles nsis portable
+          args: --bundles nsis
+
+      - name: Attach portable exe to release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload ${{ github.ref_name }} src-tauri/target/release/Dshell.exe

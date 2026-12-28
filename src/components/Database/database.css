@@ -1,0 +1,3472 @@
+/* === MySQL Panel — modern flat design === */
+
+.db-page {
+width: 100%;
+height: 100%;
+display: flex;
+flex-direction: column;
+overflow: hidden;
+background: transparent;
+position: relative;
+}
+
+/* Header */
+.db-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.db-header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.db-title-text {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.2px;
+}
+
+.db-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  padding: 2px 10px 2px 8px;
+  border-radius: 20px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.db-status-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.db-status-badge.running {
+  color: #30d158;
+  background: rgba(48, 209, 88, 0.1);
+}
+
+.db-status-badge.running::before {
+  background: #30d158;
+  box-shadow: 0 0 6px rgba(48, 209, 88, 0.5);
+}
+
+.db-status-badge.stopped {
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.db-status-badge.stopped::before {
+  background: var(--text-muted);
+}
+
+.db-refresh-btn {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  background: none;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.db-refresh-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+.db-refresh-btn:disabled {
+  opacity: 0.4;
+}
+
+/* Config bar — card style */
+.db-config-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.db-config-spacer {
+  flex: 1;
+}
+
+.db-config-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.db-config-loading::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--border-color);
+  border-top-color: var(--text-muted);
+  border-radius: 50%;
+  animation: db-config-spin 0.8s linear infinite;
+}
+
+@keyframes db-config-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.db-config-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.db-config-item span {
+  white-space: nowrap;
+}
+
+.db-config-item input,
+.db-config-item select {
+  padding: 5px 8px;
+  font-size: 12px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-family: inherit;
+  outline: none;
+  transition: all 0.15s;
+  min-height: 28px;
+}
+
+.db-config-item input:focus,
+.db-config-item select:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px rgba(10, 132, 255, 0.15);
+  background: var(--bg-primary);
+}
+
+.db-config-item select {
+  width: auto;
+  min-width: 80px;
+  cursor: pointer;
+}
+
+/* Quick query buttons */
+.db-quick-btn {
+  padding: 3px 9px;
+  font-size: 11px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: "Cascadia Code", "Fira Code", monospace;
+  white-space: nowrap;
+  transition: all 0.15s;
+  font-weight: 500;
+}
+
+.db-quick-btn:hover {
+  background: rgba(10, 132, 255, 0.08);
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+/* SQL editor */
+.db-editor-section {
+  display: flex;
+  gap: 8px;
+  padding: 10px 20px 8px;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+  align-items: stretch;
+}
+
+.db-sql-editor {
+  flex: 1;
+  min-height: 64px;
+  max-height: 140px;
+  padding: 8px 12px;
+  font-family: "Cascadia Code", "Fira Code", monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-primary);
+  resize: vertical;
+  outline: none;
+  tab-size: 2;
+  transition: all 0.15s;
+}
+
+.db-sql-editor:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px rgba(10, 132, 255, 0.12);
+  background: var(--bg-primary);
+}
+
+.db-editor-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  justify-content: center;
+}
+
+.db-history-toggle {
+  padding: 4px 12px;
+  font-size: 11px;
+  font-weight: 500;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+  min-height: 32px;
+}
+
+.db-history-toggle:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--accent-primary);
+}
+
+.db-history-toggle.active {
+  background: var(--accent-primary);
+  color: #fff;
+  border-color: var(--accent-primary);
+}
+
+.db-history-toggle.empty {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.db-execute-btn {
+  padding: 0 20px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--accent-primary);
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.15s;
+  min-width: 72px;
+  min-height: 32px;
+}
+
+.db-execute-btn:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.db-execute-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.db-script-btn {
+  padding: 0 16px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--accent-primary);
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.15s;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.db-script-btn:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.db-script-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.db-script-btn.loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.db-script-btn.loading .db-script-spinner {
+  display: inline-block;
+}
+
+.db-script-spinner {
+  display: none;
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: db-btn-spin 0.6s linear infinite;
+}
+
+@keyframes db-btn-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Database result cell copy */
+.db-result-cell {
+cursor: pointer;
+position: relative;
+transition: background 0.15s;
+}
+.db-result-cell:hover {
+background: rgba(255,255,255,0.06) !important;
+}
+.db-cell-copied-flash {
+margin-left: 4px;
+color: var(--accent-success);
+font-weight: 600;
+font-size: 11px;
+}
+
+/* Cell text preview for long text */
+.db-cell-text-preview {
+display: inline-block;
+max-width: 200px;
+overflow: hidden;
+text-overflow: ellipsis;
+white-space: nowrap;
+vertical-align: middle;
+}
+
+/* View button for long text cells */
+.db-cell-view-btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+margin-left: 4px;
+padding: 2px;
+color: var(--text-muted);
+cursor: pointer;
+vertical-align: middle;
+border-radius: 3px;
+transition: color 0.15s, background 0.15s;
+}
+.db-cell-view-btn:hover {
+color: var(--accent-primary);
+background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
+}
+
+/* Switch toggle for sudo */
+.sudo-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+.sudo-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+.sudo-switch-slider {
+  width: 32px;
+  height: 18px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  position: relative;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+.sudo-switch-slider::before {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  left: 2px;
+  top: 2px;
+  background: var(--text-muted);
+  border-radius: 50%;
+  transition: transform 0.2s, background 0.2s;
+}
+.sudo-switch input:checked + .sudo-switch-slider {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+.sudo-switch input:checked + .sudo-switch-slider::before {
+  transform: translateX(14px);
+  background: #fff;
+}
+.sudo-switch-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-left: 6px;
+}
+
+/* SQL script execution output */
+.db-info-output {
+  padding: 8px 12px;
+  margin: 0;
+  font-family: 'Cascadia Mono', 'Consolas', monospace;
+  font-size: 12px;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: var(--bg-secondary);
+  border-radius: 4px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+/* History dropdown — absolute positioned overlay */
+.db-history-dropdown {
+  position: absolute;
+  top: 110px;
+  right: 20px;
+  width: 500px;
+  max-width: calc(100vw - 40px);
+  max-height: 320px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: db-slide-in 0.12s ease-out;
+}
+
+@keyframes db-slide-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.db-history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+}
+
+.db-history-clear {
+  font-size: 11px;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  padding: 2px 8px;
+  border-radius: 4px;
+  transition: all 0.1s;
+}
+
+.db-history-clear:hover {
+  color: #ff453a;
+  background: rgba(255, 69, 58, 0.08);
+}
+
+.db-history-list {
+  overflow-y: auto;
+  flex: 1;
+}
+
+.db-history-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.db-history-item:hover {
+  background: var(--bg-hover);
+}
+
+.db-history-item.failed .db-history-status {
+  color: #ff453a;
+}
+
+.db-history-status {
+  width: 16px;
+  text-align: center;
+  color: #30d158;
+  flex-shrink: 0;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.db-history-sql {
+  flex: 1;
+  font-family: "Cascadia Code", monospace;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+.db-history-time {
+  color: var(--text-muted);
+  font-size: var(--font-size-2xs);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Results — fills all remaining space */
+.db-result-section {
+  flex: 1;
+  overflow: auto;
+  padding: 12px 20px;
+  min-height: 0;
+}
+
+.db-result-info {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  padding: 0 2px;
+}
+
+.db-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.db-empty-result {
+  text-align: center;
+  padding: 24px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.db-error-box {
+  padding: 10px 14px;
+  background: rgba(255, 69, 58, 0.06);
+  border: 1px solid rgba(255, 69, 58, 0.2);
+  border-radius: 8px;
+  font-size: 12px;
+  color: #ff453a;
+  word-break: break-word;
+  line-height: 1.5;
+}
+
+/* Sudo toggle in Docker header */
+.docker-sudo-toggle {
+display: flex;
+align-items: center;
+gap: 3px;
+font-size: 11px;
+color: var(--text-secondary);
+cursor: pointer;
+user-select: none;
+padding: 2px 6px;
+border-radius: 4px;
+background: var(--bg-tertiary);
+border: 1px solid var(--border-color);
+transition: all 0.15s;
+}
+
+.docker-sudo-toggle:hover {
+background: var(--bg-hover);
+border-color: var(--accent-primary);
+}
+
+.docker-sudo-toggle input {
+width: 12px;
+height: 12px;
+cursor: pointer;
+accent-color: var(--accent-primary);
+}
+
+/* Database sudo toggle in config bar */
+.db-sudo-toggle {
+display: flex;
+align-items: center;
+gap: 4px;
+font-size: 11px;
+color: var(--text-secondary);
+cursor: pointer;
+user-select: none;
+white-space: nowrap;
+}
+
+.db-sudo-toggle input {
+width: 12px;
+height: 12px;
+cursor: pointer;
+accent-color: var(--accent-primary);
+}
+
+/* Connect button */
+.db-connect-btn {
+  padding: 4px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--accent-primary);
+  border: none;
+  border-radius: 4px;
+  color: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.15s;
+}
+
+.db-connect-btn.connected {
+  background: var(--accent-success);
+}
+
+.db-connect-btn:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.db-connect-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.db-disconnect-btn {
+  padding: 4px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(255, 69, 58, 0.1);
+  border: 1px solid rgba(255, 69, 58, 0.4);
+  border-radius: 4px;
+  color: #ff453a;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+.db-disconnect-btn:hover {
+  background: #ff453a;
+  color: #fff;
+}
+
+.db-disconnect-placeholder {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 16px;
+}
+
+/* Result table with vertical lines */
+.db-table-wrapper {
+  overflow: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  max-height: 100%;
+}
+
+.db-result-table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 11px;
+}
+
+.db-result-table thead {
+position: sticky;
+top: 0;
+z-index: 2;
+}
+
+.db-result-table thead th {
+background: var(--bg-tertiary);
+position: sticky;
+top: 0;
+z-index: 3;
+}
+
+/* Table header is fully opaque in all themes — no blur needed */
+
+.db-result-table th {
+  padding: 7px 12px;
+  text-align: left;
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  font-weight: 600;
+  white-space: nowrap;
+  border-right: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  font-size: 11px;
+  letter-spacing: 0.2px;
+  vertical-align: middle;
+}
+
+/* 数字列表头：右对齐 */
+.db-result-table th.numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.db-result-table th:last-child {
+  border-right: none;
+}
+
+.db-result-table td {
+padding: 5px 12px;
+text-align: left;
+color: var(--text-primary);
+border-right: 1px solid var(--border-color-light, var(--border-color));
+border-bottom: 1px solid var(--border-color-light, var(--border-color));
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: var(--bg-primary);
+  z-index: 1;
+}
+
+/* 数字列单元格：右对齐 + 等宽数字 */
+.db-result-table td.numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* NULL 单元格：斜体淡灰，与空串区分 */
+.db-cell-null {
+  font-style: italic;
+  color: var(--text-muted);
+  opacity: 0.7;
+  font-size: 11px;
+  user-select: none;
+}
+
+.db-result-table td:last-child {
+  border-right: none;
+}
+
+/* 斑马纹：主题变量适配深浅色 */
+.db-result-table tbody tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--text-primary) 2%, transparent);
+}
+
+.db-result-table tbody tr:hover td {
+  background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
+}
+
+.db-row-num {
+  color: var(--text-muted);
+  text-align: right;
+  user-select: none;
+  width: 36px;
+  min-width: 36px;
+  font-size: 11px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Script execution progress bar */
+.db-script-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0 8px;
+}
+
+.db-progress-track {
+  flex: 1;
+  height: 6px;
+  background: var(--bg-tertiary);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.db-progress-fill {
+  height: 100%;
+  background: var(--accent-primary);
+  border-radius: 4px;
+  transition: width 0.15s ease;
+}
+
+.db-progress-text {
+  font-size: 11px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Script result summary */
+.db-script-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.db-script-summary.success {
+  background: rgba(48, 209, 88, 0.08);
+  border: 1px solid rgba(48, 209, 88, 0.2);
+}
+
+.db-script-summary.warning {
+  background: rgba(255, 159, 10, 0.08);
+  border: 1px solid rgba(255, 159, 10, 0.2);
+}
+
+.db-script-summary-badge {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+  line-height: 1.4;
+}
+
+.db-script-summary.success .db-script-summary-badge {
+  background: var(--accent-success);
+  color: #fff;
+}
+
+.db-script-summary.warning .db-script-summary-badge {
+  background: var(--accent-warning);
+  color: #000;
+}
+
+.db-script-summary-text {
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.db-script-summary-time {
+  color: var(--text-muted);
+  margin-left: 8px;
+  font-size: 11px;
+}
+
+.db-script-errors {
+  margin-top: 8px;
+  width: 100%;
+}
+
+.db-script-errors summary {
+  cursor: pointer;
+  color: var(--accent-danger);
+  font-size: 11px;
+  margin-bottom: 6px;
+}
+
+.db-script-error-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 10px;
+  background: var(--bg-primary);
+  border-radius: 6px;
+  margin-bottom: 4px;
+  border: 1px solid var(--border-color);
+}
+
+.db-script-error-stmt {
+  font-size: 11px;
+  color: var(--text-primary);
+  word-break: break-all;
+}
+
+.db-script-error-msg {
+  font-size: 11px;
+  color: var(--accent-danger);
+}
+
+/* === CodeMirror SQL editor === */
+.db-cm-editor {
+  flex: 1;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: auto;
+  background: var(--bg-secondary);
+  transition: border-color 0.15s;
+}
+
+.db-cm-editor:focus-within {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px rgba(10, 132, 255, 0.12);
+}
+
+.db-cm-editor .cm-editor {
+  height: 100%;
+}
+
+.db-cm-editor .cm-scroller {
+  overflow: auto;
+}
+
+/* === Result table toolbar === */
+.db-result-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.db-filter-input {
+padding: 4px 10px;
+font-size: 12px;
+background: var(--bg-secondary);
+border: 1px solid var(--border-color);
+border-radius: 4px;
+color: var(--text-primary);
+outline: none;
+width: 180px;
+transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.db-filter-input:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px rgba(10, 132, 255, 0.12);
+}
+
+.db-result-count {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.db-result-toolbar-spacer {
+  flex: 1;
+}
+
+.db-export-btn {
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.db-export-btn:hover {
+  background: rgba(10, 132, 255, 0.08);
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+/* === Sortable column headers === */
+.db-sortable-th {
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.1s;
+}
+
+.db-sortable-th:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.db-sortable-th.sort-asc,
+.db-sortable-th.sort-desc {
+  color: var(--accent-primary);
+}
+
+.db-sort-arrow {
+  font-size: var(--font-size-2xs);
+  opacity: 0.7;
+}
+
+/* === Pagination === */
+.db-pagination {
+display: flex;
+align-items: center;
+gap: 8px;
+padding: 8px 0 4px;
+justify-content: flex-end;
+flex-shrink: 0;
+}
+
+.db-page-size {
+  padding: 3px 6px;
+  font-size: 11px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  color: var(--text-secondary);
+  outline: none;
+  cursor: pointer;
+}
+
+.db-page-btn {
+  width: 28px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.db-page-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+.db-page-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.db-page-info {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* PG verifying hint */
+.db-verifying-hint {
+  font-size: var(--font-size-2xs);
+  color: var(--accent-primary);
+  margin-left: 4px;
+  animation: db-pulse 0.8s ease-in-out infinite;
+}
+
+@keyframes db-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+/* === View mode toggle (SQL ↔ Table browser) === */
+.db-view-toggle {
+  padding: 3px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+.db-view-toggle:hover {
+  background: rgba(10, 132, 255, 0.08);
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+.db-view-toggle.active {
+  background: var(--accent-primary);
+  color: #fff;
+  border-color: var(--accent-primary);
+}
+
+/* === Table Browser === */
+.db-table-browser {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.db-tb-sidebar {
+  min-width: 160px;
+  display: flex;
+  flex-direction: column;
+  border-right: none;
+  background: var(--bg-primary);
+  overflow: hidden;
+}
+
+.db-tb-sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.db-tb-sidebar-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.db-tb-sidebar-count {
+  font-size: var(--font-size-2xs);
+  color: var(--text-muted);
+  background: var(--bg-tertiary);
+  padding: 1px 6px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.db-tb-sidebar-refresh {
+  margin-left: auto;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  background: none;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.db-tb-sidebar-refresh:hover {
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+.db-tb-search {
+  padding: 5px 10px;
+  margin: 6px 8px;
+  font-size: 11px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-primary);
+  outline: none;
+  flex-shrink: 0;
+}
+
+.db-tb-search:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px rgba(10, 132, 255, 0.12);
+}
+
+/* Tree container */
+.db-tb-tree {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2px 0 8px;
+}
+
+.db-tb-loading {
+  padding: 6px 12px 6px 28px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Generic tree item (database / schema / table) */
+.db-tb-tree-item {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 8px;
+  cursor: pointer;
+  transition: background 0.1s;
+  user-select: none;
+}
+
+.db-tb-tree-item:hover {
+  background: var(--bg-hover);
+}
+
+.db-tb-tree-item.selected {
+  background: rgba(10, 132, 255, 0.12);
+}
+
+.db-tb-tree-item.selected .db-tb-label {
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+.db-tb-tree-item.selected .db-tb-icon {
+  color: var(--accent-primary);
+}
+
+/* Arrow (expand/collapse) */
+.db-tb-arrow {
+  width: 18px;
+  font-size: 12px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.db-tb-arrow-spacer {
+  width: 18px;
+  flex-shrink: 0;
+}
+
+/* Icon */
+.db-tb-icon {
+color: #28a745;
+flex-shrink: 0;
+display: flex;
+align-items: center;
+}
+
+/* Database node — bold, primary color */
+.db-tb-db .db-tb-label {
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.db-tb-db .db-tb-icon {
+  color: var(--accent-warning);
+}
+
+/* Schema node — italic, muted */
+.db-tb-schema .db-tb-label {
+  font-style: italic;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.db-tb-schema .db-tb-icon {
+color: #28a745;
+}
+
+/* Table node — monospace */
+.db-tb-table .db-tb-label {
+  font-size: 12px;
+  font-family: "Cascadia Code", "Fira Code", monospace;
+}
+
+.db-tb-table .db-tb-icon {
+color: #28a745;
+}
+
+/* Label */
+.db-tb-label {
+  font-size: 12px;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Children container — indented */
+.db-tb-tree-children {
+  padding-left: 16px;
+}
+
+/* Column item in expanded table */
+.db-tb-col-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px 2px 20px;
+  font-size: 11px;
+}
+
+.db-tb-col-key {
+  width: 14px;
+  font-size: var(--font-size-2xs);
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.db-tb-col-key.pk {
+  color: var(--accent-warning);
+}
+
+.db-tb-col-name {
+  color: var(--text-secondary);
+  font-family: "Cascadia Code", "Fira Code", monospace;
+  flex-shrink: 0;
+}
+
+.db-tb-col-type {
+  color: var(--text-muted);
+  font-size: var(--font-size-2xs);
+  margin-left: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Main area — data grid */
+.db-tb-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.db-tb-main-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-primary);
+  flex-shrink: 0;
+}
+
+.db-tb-back-btn {
+  padding: 3px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.db-tb-back-btn:hover {
+  background: var(--bg-hover);
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+.db-tb-collapse-btn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  background: none;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.db-tb-collapse-btn:hover {
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+.db-tb-current-table {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-family: "Cascadia Code", "Fira Code", monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.db-tb-refresh-data {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  background: none;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.db-tb-refresh-data:hover {
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+.db-tb-data-area {
+flex: 1;
+overflow: hidden;
+padding: 0;
+min-height: 0;
+min-width: 0;
+display: flex;
+flex-direction: column;
+background: var(--bg-primary);
+}
+
+/* === Connected bar === */
+.db-connected-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 20px;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.db-connected-info {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: "Cascadia Code", "Fira Code", monospace;
+}
+
+/* === Column comment in tree === */
+.db-tb-col-comment {
+  font-size: var(--font-size-2xs);
+  color: var(--text-muted);
+  margin-left: 4px;
+  max-width: 80px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* === Connection error text === */
+.db-conn-error-text {
+  font-size: 12px;
+  color: #ff453a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 300px;
+}
+
+/* === Column header three-line layout === */
+.db-col-header-row {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 4px;
+}
+
+.db-col-type-line {
+display: block;
+font-size: var(--font-size-2xs);
+font-weight: 400;
+color: var(--accent-primary);
+opacity: 0.7;
+text-transform: lowercase;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+max-width: 100%;
+}
+
+.db-col-comment-line {
+display: block;
+font-size: var(--font-size-2xs);
+font-weight: 400;
+color: var(--text-muted);
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+max-width: 100%;
+}
+
+/* === Column comment hint in result table header (legacy - kept for backward compat) === */
+.db-col-comment-hint {
+  display: block;
+  width: 100%;
+  font-size: var(--font-size-2xs);
+  font-weight: 400;
+  color: var(--text-muted);
+  line-height: 1.3;
+  margin-top: 2px;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* === Result container === */
+.db-result-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* === Table scroll area === */
+.db-table-scroll {
+flex: 1;
+overflow: auto;
+min-height: 0;
+min-width: 0;
+border: none;
+border-radius: 0;
+}
+
+.db-table-scroll .db-table-wrapper {
+  overflow: visible;
+  border: none;
+  border-radius: 0;
+  min-width: 0;
+}
+
+/* === Table comment in tree === */
+.db-tb-table-comment {
+  font-size: var(--font-size-2xs);
+  color: var(--text-muted);
+  margin-left: 4px;
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* === Sequence node === */
+.db-tb-seq .db-tb-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: "Cascadia Code", "Fira Code", monospace;
+}
+
+.db-tb-seq .db-tb-icon {
+  color: var(--accent-success, #28a745);
+}
+
+/* === Sidebar resizer === */
+.db-tb-resizer {
+  width: 1px;
+  cursor: col-resize;
+  background: var(--border-color);
+  flex-shrink: 0;
+  z-index: 10;
+  position: relative;
+}
+
+.db-tb-resizer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -3px;
+  right: -3px;
+}
+
+.db-tb-resizer:hover {
+  background: var(--accent-primary);
+}
+
+/* === New query button — pill === */
+.db-tb-new-query-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 12px 5px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--accent-primary);
+  border: none;
+  border-radius: 20px;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(10, 132, 255, 0.3);
+}
+
+.db-tb-new-query-btn:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(10, 132, 255, 0.4);
+}
+
+/* === Tab bar === */
+.db-tb-tabbar {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 10px 0;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+  overflow-x: auto;
+  min-height: 36px;
+}
+
+.db-tb-tabbar::-webkit-scrollbar {
+  height: 2px;
+}
+
+.db-tb-tabbar-empty {
+  font-size: 12px;
+  color: var(--text-muted);
+  padding: 4px 8px;
+}
+
+.db-tb-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  background: var(--bg-secondary);
+  border: none;
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+  max-width: 200px;
+  position: relative;
+}
+
+.db-tb-tab:hover {
+  background: var(--bg-hover);
+}
+
+.db-tb-tab.active {
+  background: var(--bg-tertiary);
+  z-index: 1;
+}
+
+.db-tb-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 8px;
+  right: 8px;
+  height: 2px;
+  background: var(--accent-primary);
+  border-radius: 2px;
+}
+
+.db-tb-tab-icon {
+  display: flex;
+  align-items: center;
+  color: var(--text-muted);
+}
+
+.db-tb-tab.active .db-tb-tab-icon {
+  color: var(--accent-primary);
+}
+
+.db-tb-tab-title {
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.db-tb-tab.active .db-tb-tab-title {
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+.db-tb-tab-close {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  color: var(--text-muted);
+  cursor: pointer;
+  opacity: 0.5;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+.db-tb-tab-close:hover {
+  background: rgba(255, 69, 58, 0.15);
+  color: #ff453a;
+  opacity: 1;
+}
+
+/* === Tab content === */
+.db-tb-tab-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+  background: var(--bg-primary);
+}
+
+/* === Query tab header === */
+.db-tb-query-header {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.db-tb-query-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-primary);
+}
+
+.db-tb-query-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.db-tb-query-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* === Execute button — pill === */
+.db-execute-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 18px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--accent-primary);
+  border: none;
+  border-radius: 20px;
+  color: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+  box-shadow: 0 1px 3px rgba(10, 132, 255, 0.25);
+}
+
+.db-execute-btn:hover:not(:disabled) {
+  opacity: 0.88;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(10, 132, 255, 0.35);
+}
+
+.db-execute-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* === Format button — subtle pill === */
+.db-format-btn {
+  display: flex;
+  align-items: center;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.db-format-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--accent-primary);
+}
+
+.db-tb-query-db-select {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.db-tb-query-db-select span {
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.db-tb-query-db-select select {
+  padding: 5px 10px;
+  font-size: 12px;
+  background: none;
+  border: none;
+  border-radius: 0;
+  color: var(--text-primary);
+  outline: none;
+  min-width: 100px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.db-tb-query-db-select select:focus {
+  outline: none;
+}
+
+.db-tb-query-db-select select:hover {
+  color: var(--accent-primary);
+}
+
+.db-tb-query-header .db-cm-editor {
+  border: none !important;
+  border-radius: 0 !important;
+  border-top: 1px solid var(--border-color);
+}
+
+/* === NEW: Icon buttons === */
+.db-tb-icon-btn {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.db-tb-icon-btn:hover {
+  color: var(--accent-primary);
+  background: rgba(10, 132, 255, 0.08);
+}
+
+.db-tb-icon-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.db-tb-icon-btn-primary {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-primary);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(10, 132, 255, 0.25);
+}
+
+.db-tb-icon-btn-primary:hover:not(:disabled) {
+  opacity: 0.88;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(10, 132, 255, 0.35);
+}
+
+.db-tb-icon-btn-primary:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* === NEW: Query selector (Chinese labels) === */
+.db-tb-query-selector {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.db-tb-query-selector span {
+  font-weight: 600;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.db-tb-query-selector select {
+padding: 5px 10px;
+font-size: 12px;
+background: none;
+border: none;
+border-radius: 0;
+color: var(--text-primary);
+outline: none;
+min-width: 100px;
+cursor: pointer;
+transition: all 0.2s;
+}
+
+.db-tb-query-selector select:focus {
+outline: none;
+}
+
+.db-tb-query-selector select:hover {
+color: var(--accent-primary);
+}
+
+/* === NEW: Query split container (editor + results) === */
+.db-tb-query-split-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+  min-width: 0;
+}
+
+.db-tb-query-editor-area {
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+  min-width: 0;
+}
+
+.db-tb-query-editor-area .db-cm-editor {
+  border: none !important;
+  border-radius: 0 !important;
+  height: 100%;
+}
+
+.db-tb-query-splitter {
+height: 1px;
+cursor: row-resize;
+background: var(--border-color);
+flex-shrink: 0;
+display: flex;
+align-items: center;
+justify-content: center;
+position: relative;
+z-index: 5;
+}
+
+.db-tb-query-splitter::before {
+content: '';
+position: absolute;
+top: -3px;
+bottom: -3px;
+left: 0;
+right: 0;
+}
+
+.db-tb-query-splitter:hover {
+background: var(--accent-primary);
+}
+
+.db-tb-query-splitter-line {
+width: 30px;
+height: 1px;
+background: var(--text-muted);
+border-radius: 1px;
+opacity: 0.3;
+}
+
+.db-tb-query-splitter:hover .db-tb-query-splitter-line {
+opacity: 0.6;
+}
+
+.db-tb-query-result-area {
+  flex-shrink: 0;
+  overflow: hidden;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+}
+
+/* === NEW: Table tab toolbar (WHERE / ORDER BY) === */
+.db-tb-table-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.db-tb-where-input {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: "Cascadia Code", "Fira Code", monospace;
+  font-weight: 600;
+}
+
+.db-tb-where-input input {
+padding: 4px 10px;
+font-size: 12px;
+background: var(--bg-secondary);
+border: 1px solid var(--border-color);
+border-radius: 4px;
+color: var(--text-primary);
+outline: none;
+width: 280px;
+font-family: "Cascadia Code", "Fira Code", monospace;
+transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.db-tb-where-input input:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px rgba(10, 132, 255, 0.1);
+}
+
+.db-tb-table-name {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-family: "Cascadia Code", "Fira Code", monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* === NEW: Column header with sort + filter === */
+.db-col-header {
+  position: relative;
+}
+
+.db-col-header-content {
+display: flex;
+flex-direction: row;
+align-items: flex-start;
+justify-content: space-between;
+gap: 4px;
+white-space: nowrap;
+}
+
+.db-col-header-info {
+display: flex;
+flex-direction: column;
+flex: 1;
+min-width: 0;
+gap: 1px;
+align-items: center;
+text-align: center;
+}
+
+.db-col-header-actions {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 2px;
+flex-shrink: 0;
+padding-top: 2px;
+}
+
+.db-col-sort-btn {
+display: flex;
+align-items: center;
+cursor: pointer;
+opacity: 0.5;
+transition: opacity 0.15s;
+}
+.db-col-sort-btn:hover,
+.db-col-sort-btn.active {
+opacity: 1;
+}
+
+.db-col-header-name {
+display: flex;
+align-items: center;
+gap: 3px;
+cursor: pointer;
+text-transform: lowercase;
+}
+
+.db-sort-indicator {
+display: flex;
+align-items: center;
+opacity: 0.6;
+}
+
+.db-col-header.sort-asc .db-sort-indicator,
+.db-col-header.sort-desc .db-sort-indicator {
+opacity: 1;
+color: var(--text-primary);
+}
+
+.db-col-filter-btn {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  opacity: 0.3;
+  transition: opacity 0.15s;
+  padding: 1px;
+}
+
+.db-col-filter-btn:hover {
+  opacity: 0.7;
+}
+
+.db-col-filter-btn.active {
+  opacity: 1;
+  color: var(--accent-primary);
+}
+
+.db-col-filter-popover {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 50;
+  padding: 6px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  margin-top: 2px;
+}
+
+.db-col-filter-popover input {
+padding: 4px 8px;
+font-size: 11px;
+background: var(--bg-secondary);
+border: 1px solid var(--border-color);
+border-radius: 4px;
+color: var(--text-primary);
+outline: none;
+width: 140px;
+transition: border-color 0.15s;
+}
+
+.db-col-filter-popover input:focus {
+  border-color: var(--accent-primary);
+}
+
+/* === NEW: Result bottom bar (SQL + pagination + export) === */
+.db-result-bottom-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.db-result-sql {
+  flex: 1;
+  font-size: var(--font-size-2xs);
+  color: var(--text-muted);
+  font-family: "Cascadia Code", "Fira Code", monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.db-result-bottom-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.db-pagination-inline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* === NEW: Export popup === */
+.db-export-wrapper {
+  position: relative;
+}
+
+.db-export-trigger {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.db-export-trigger:hover {
+  background: rgba(10, 132, 255, 0.08);
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+.db-export-popup {
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  margin-bottom: 4px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  z-index: 50;
+  overflow: hidden;
+  min-width: 120px;
+}
+
+.db-export-option {
+  display: block;
+  width: 100%;
+  padding: 8px 14px;
+  font-size: 12px;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background 0.15s;
+  text-align: left;
+}
+
+.db-export-option:hover {
+  background: rgba(10, 132, 255, 0.08);
+  color: var(--accent-primary);
+}
+
+/* === NEW: Fullscreen placeholder === */
+.db-placeholder-fullscreen {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 14px;
+  background: var(--bg-primary);
+}
+
+/* === NEW: Connection error box (below config bar) === */
+.db-conn-error-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 16px;
+  background: rgba(255, 69, 58, 0.06);
+  border-bottom: 1px solid rgba(255, 69, 58, 0.2);
+  font-size: 12px;
+  color: #ff453a;
+  word-break: break-word;
+  line-height: 1.5;
+}
+
+.db-conn-error-box svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* === NEW: Inline disconnect + info (in header) === */
+.db-disconnect-btn-inline {
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(255, 69, 58, 0.1);
+  border: 1px solid rgba(255, 69, 58, 0.3);
+  border-radius: 12px;
+  color: #ff453a;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+  margin-left: 8px;
+}
+
+.db-disconnect-btn-inline:hover {
+  background: #ff453a;
+  color: #fff;
+}
+
+.db-connected-info-inline {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: "Cascadia Code", "Fira Code", monospace;
+  white-space: nowrap;
+}
+
+/* === DDL Modal === */
+.db-ddl-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.db-ddl-modal {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.3);
+  width: 80%;
+  max-width: 800px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.db-ddl-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 14px;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.db-ddl-modal-body {
+  flex: 1;
+  overflow: auto;
+  padding: 12px 14px;
+  min-height: 0;
+}
+
+.db-ddl-sql {
+  font-family: "Cascadia Code", "Fira Code", monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+}
+
+/* === New query button — icon only === */
+.db-tb-new-query-btn {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.db-tb-new-query-btn:hover {
+  color: var(--accent-primary);
+  background: rgba(10, 132, 255, 0.08);
+}
+
+/* === Tab add button === */
+.db-tb-tab-add {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+  margin-left: 4px;
+}
+
+.db-tb-tab-add:hover {
+  color: var(--accent-primary);
+  background: rgba(10, 132, 255, 0.08);
+}
+
+/* === DDL text button === */
+.db-tb-ddl-btn {
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 500;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.db-tb-ddl-btn:hover {
+  background: rgba(10, 132, 255, 0.08);
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+/* === Autocomplete tooltip === */
+.db-cm-editor .cm-tooltip-autocomplete {
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--bg-primary);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.db-cm-editor .cm-tooltip-autocomplete > ul > li {
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+.db-cm-editor .cm-tooltip-autocomplete > ul > li[aria-selected] {
+  background: var(--accent-primary);
+  color: #fff;
+}
+
+/* === Context menu === */
+.db-context-menu {
+position: fixed;
+z-index: 9999;
+background: var(--term-bg, var(--bg-primary));
+border: 1px solid var(--border-color);
+border-radius: 8px;
+box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+padding: 4px 0;
+min-width: 160px;
+}
+
+.db-context-item {
+  padding: 7px 16px;
+  font-size: 12px;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+
+.db-context-item:hover {
+  background: rgba(10, 132, 255, 0.1);
+  color: var(--accent-primary);
+}
+
+.db-context-sep {
+  height: 1px;
+  background: var(--border-color);
+  margin: 4px 0;
+}
+
+/* === Connect area: placeholder + error box share the same fill === */
+/* When the connection fails, the error box replaces the fullscreen placeholder;
+   without a shared background the body below it would become fully transparent
+   (showing the wallpaper straight through in image themes). */
+.db-connect-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--bg-primary);
+}
+
+/* === Image theme: keep DB result tables readable === */
+/* Base panels use semi-transparent bg-primary so the wallpaper shows through,
+   but the table body would become unreadable — especially the
+   rgba(255,255,255,0.02) zebra rows which are nearly fully transparent.
+   Give the TABLE CELLS a solid background (matches the SFTP file list) so
+   wallpaper never bleeds through the rows, while letting the surrounding
+   data area keep the theme's translucent bg-primary so the bottom-right
+   doesn't read as one stark opaque-white block. */
+html[data-bg-image="true"] .db-tb-data-area,
+html[data-bg-image="true"] .db-table-scroll,
+html[data-bg-image="true"] .db-table-wrapper {
+  background: var(--bg-primary) !important;
+  background-color: var(--bg-primary) !important;
+}
+
+html[data-bg-image="true"] .db-result-table {
+  background: var(--term-bg) !important;
+  background-color: var(--term-bg) !important;
+}
+
+html[data-bg-image="true"] .db-result-table thead th {
+  background: var(--term-bg) !important;
+  background-color: var(--term-bg) !important;
+}
+
+html[data-bg-image="true"] .db-result-table tbody td {
+  background: var(--term-bg) !important;
+  background-color: var(--term-bg) !important;
+}
+
+html[data-bg-image="true"] .db-result-table tbody tr:nth-child(even) td {
+  background-color: var(--term-bg) !important;
+  background-image: linear-gradient(rgba(128, 128, 128, 0.06), rgba(128, 128, 128, 0.06)) !important;
+}
+
+html[data-bg-image="true"] .db-result-table tbody tr:hover td {
+  background-color: var(--term-bg) !important;
+  background-image: linear-gradient(color-mix(in srgb, var(--accent-primary) 20%, transparent), color-mix(in srgb, var(--accent-primary) 20%, transparent)) !important;
+}
+
+/* === Design polish — Developer-tool aesthetic (ui-ux-pro-max) === */
+/* Harmonizes all interactive states with the active theme via color-mix,
+   instead of hardcoded Apple blue/green/red. Appended last on purpose:
+   equal-specificity overrides win, and the modal/overlay gains animation. */
+
+/* 1) Keyboard focus — visible ring on every interactive element */
+.db-page :is(button, input, select, textarea, [role="button"]):focus-visible,
+.db-table-browser :is(button, input, select, textarea):focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent-primary) 80%, var(--text-secondary));
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* 2) Consistent 200ms motion — replace the odd 0.15s single-property taps */
+.db-page button,
+.db-table-browser button {
+  transition-duration: 0.2s;
+}
+
+/* 3) Accent-tinted hover for outlined/pill controls (works on light + image themes) */
+.db-quick-btn:hover,
+.db-export-btn:hover,
+.db-view-toggle:hover,
+.db-export-trigger:hover,
+.db-export-option:hover,
+.db-tb-ddl-btn:hover,
+.db-tb-icon-btn:hover,
+.db-tb-new-query-btn:hover,
+.db-tb-tab-add:hover,
+.db-context-item:hover {
+  background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
+  color: var(--accent-primary);
+  border-color: color-mix(in srgb, var(--accent-primary) 45%, var(--border-color));
+}
+
+/* 4) Consistent focus glow — accent ring instead of hardcoded blue */
+.db-config-item input:focus,
+.db-config-item select:focus,
+.db-sql-editor:focus,
+.db-cm-editor:focus-within,
+.db-filter-input:focus,
+.db-tb-search:focus,
+.db-tb-where-input input:focus,
+.db-col-filter-popover input:focus {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 16%, transparent);
+}
+
+/* 5) Filled accent buttons — flat style, no shadow / no hover lift */
+.db-tb-new-query-btn:hover:not(:disabled),
+.db-tb-icon-btn-primary:hover:not(:disabled),
+.db-execute-btn:hover:not(:disabled),
+.db-connect-btn:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+/* 6) Danger controls — theme-aware red variant */
+.db-disconnect-btn,
+.db-disconnect-btn-inline {
+  background: color-mix(in srgb, var(--accent-danger) 10%, transparent);
+  border-color: color-mix(in srgb, var(--accent-danger) 45%, var(--border-color));
+  color: var(--accent-danger);
+}
+.db-disconnect-btn:hover,
+.db-disconnect-btn-inline:hover {
+  background: var(--accent-danger);
+  color: #fff;
+}
+.db-tb-tab-close:hover {
+  background: color-mix(in srgb, var(--accent-danger) 14%, transparent);
+  color: var(--accent-danger);
+  opacity: 1;
+}
+.db-history-clear:hover,
+.db-conn-error-text,
+.db-history-item.failed .db-history-status {
+  color: var(--accent-danger);
+  background: none;
+}
+.db-history-status {
+  color: var(--accent-success);
+}
+
+/* Script summary — theme-aware success/warning tint */
+.db-script-summary.success {
+  background: color-mix(in srgb, var(--accent-success) 10%, transparent);
+  border-color: color-mix(in srgb, var(--accent-success) 26%, var(--border-color));
+}
+.db-script-summary.warning {
+  background: color-mix(in srgb, var(--accent-warning) 10%, transparent);
+  border-color: color-mix(in srgb, var(--accent-warning) 30%, var(--border-color));
+}
+
+/* Borderless toolbar selects — visible accent focus state */
+.db-tb-query-db-select select:focus,
+.db-tb-query-selector select:focus {
+  color: var(--accent-primary);
+  background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
+  border-radius: 6px;
+}
+
+/* 7) Error boxes — theme-aware danger tint */
+.db-conn-error-box,
+.db-error-box {
+  background: color-mix(in srgb, var(--accent-danger) 6%, var(--bg-secondary));
+  border-color: color-mix(in srgb, var(--accent-danger) 24%, var(--border-color));
+  color: var(--accent-danger);
+}
+
+/* 8) Status badge — success semantic color */
+.db-status-badge.running {
+  color: var(--accent-success);
+  background: color-mix(in srgb, var(--accent-success) 12%, transparent);
+}
+.db-status-badge.running::before {
+  background: var(--accent-success);
+}
+
+/* 9) Data grid — zebra + hover legible in light and image themes alike */
+.db-result-table tbody tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--text-primary) 3%, transparent) !important;
+  background-color: color-mix(in srgb, var(--text-primary) 3%, transparent) !important;
+}
+.db-result-table tbody tr:hover td,
+.db-result-cell:hover {
+  background: color-mix(in srgb, var(--accent-primary) 8%, transparent) !important;
+  background-color: color-mix(in srgb, var(--accent-primary) 8%, transparent) !important;
+}
+.db-sortable-th:hover {
+  background: color-mix(in srgb, var(--text-primary) 5%, transparent);
+}
+
+/* 10) Column header — accent sort indicator + roomier filter hit target */
+.db-col-header.sort-asc .db-sort-indicator,
+.db-col-header.sort-desc .db-sort-indicator {
+  color: var(--accent-primary);
+}
+.db-col-filter-btn {
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+.db-col-filter-btn:hover {
+  background: color-mix(in srgb, var(--accent-primary) 14%, transparent);
+}
+
+/* 11) Tree — rounded items + theme-aware selection */
+.db-tb-tree-item {
+  margin-right: 6px;
+  border-radius: 6px;
+}
+.db-tb-tree-item.selected {
+  background: color-mix(in srgb, var(--accent-primary) 14%, transparent);
+}
+.db-tb-icon,
+.db-tb-schema .db-tb-icon,
+.db-tb-table .db-tb-icon {
+  color: color-mix(in srgb, var(--accent-success) 75%, var(--text-secondary));
+}
+
+/* 12) Empty result — subtle dashed frame so it reads as an intentional state */
+.db-empty-result {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 12px;
+  border: 1px dashed var(--border-color);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg-tertiary) 45%, transparent);
+}
+
+/* 13) Modal/overlay — fade + slight scale-in */
+.db-ddl-modal-overlay {
+  animation: db-overlay-in 0.15s ease-out;
+}
+@keyframes db-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.db-ddl-modal {
+  animation: db-modal-in 0.18s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+@keyframes db-modal-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ========================================================================
+   === 统一设计语言层 — 与 Docker 面板规格一致                           ===
+   === 常规圆角 4-10px、无渐变无发光、0.12s ease、主题变量适配           ===
+   ======================================================================== */
+
+/* --- 1. 页头 --- */
+.db-page {
+  background: transparent;
+}
+
+.db-page-header {
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  padding: 10px 16px;
+}
+
+/* 页头图标徽章：主题色底块 */
+.db-header-icon {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
+  color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.db-title-text {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+.db-status-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.2px;
+}
+
+/* --- 2. 连接配置栏 --- */
+.db-config-bar {
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  padding: 10px 16px;
+  gap: 12px;
+}
+
+.db-config-item input,
+.db-config-item select {
+  border-radius: 6px;
+  padding: 5px 10px;
+  min-height: 28px;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.db-connect-btn {
+  border-radius: 6px;
+  padding: 6px 18px;
+  font-weight: 600;
+  font-size: 12px;
+  transition: opacity 0.12s ease;
+}
+
+/* --- 3. 分段控件（主机/Docker） --- */
+.seg-group {
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+}
+
+.seg-btn {
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  transition: background 0.12s ease, color 0.12s ease;
+  border-right: 1px solid var(--border-color);
+}
+
+.seg-btn.active {
+  background: var(--accent-primary);
+  color: #fff;
+}
+
+/* --- 4. 侧栏库/表树 --- */
+.db-tb-sidebar {
+  background: var(--bg-primary);
+}
+
+.db-tb-sidebar-header {
+  background: transparent;
+  border-bottom: 1px solid var(--border-color);
+  padding: 8px 12px;
+}
+
+/* 搜索框：放大镜图标内嵌 */
+.db-tb-search-wrap {
+  position: relative;
+  margin: 8px 8px 4px;
+  flex-shrink: 0;
+}
+
+.db-tb-search-icon {
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  display: flex;
+  pointer-events: none;
+}
+
+.db-tb-search {
+  width: 100%;
+  margin: 0; /* 边距由外层 .db-tb-search-wrap 控制，避免双重边距 */
+  padding: 6px 10px 6px 28px;
+  font-size: 12px;
+  border-radius: 6px;
+  box-sizing: border-box;
+  transition: border-color 0.12s ease, background 0.12s ease;
+  background: var(--bg-secondary);
+}
+
+.db-tb-tree-item {
+  border-radius: 6px;
+  margin: 1px 6px;
+  padding: 4px 8px;
+  transition: background 0.12s ease;
+  position: relative;
+}
+
+.db-tb-tree-item:hover {
+  background: color-mix(in srgb, var(--text-primary) 6%, transparent);
+}
+
+/* 选中项：左侧 2px 主题色竖条 + 浅色背景（与命令面板选中态同语言） */
+.db-tb-tree-item.selected {
+  background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
+}
+
+.db-tb-tree-item.selected::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--accent-primary);
+}
+
+/* 树图标语义色：数据库蓝 / 表绿 / 模式橙 / 序列紫 */
+.db-tb-icon.icon-db { color: var(--accent-primary); }
+.db-tb-icon.icon-table { color: var(--accent-success); }
+.db-tb-icon.icon-schema { color: var(--accent-warning); }
+.db-tb-icon.icon-seq { color: #af52de; }
+
+/* --- 5. 标签栏：底部指示条风格（与主 TabBar 统一） --- */
+.db-tb-tabbar {
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  padding: 4px 10px 0;
+  gap: 2px;
+}
+
+.db-tb-tab {
+  border-radius: 6px 6px 0 0;
+  padding: 6px 12px;
+  font-size: 12px;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.db-tb-tab.active {
+  background: color-mix(in srgb, var(--text-primary) 5%, transparent);
+}
+
+/* 活动标签：底部 2px 主题色指示条，紧贴分割线 */
+.db-tb-tab.active::after {
+  height: 2px;
+  border-radius: 0;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+}
+
+/* --- 6. 查询工具栏 --- */
+.db-tb-query-toolbar {
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  padding: 6px 12px;
+}
+
+.db-tb-icon-btn {
+  border-radius: 6px;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+/* 执行主按钮：主题色实心 */
+.db-tb-icon-btn-primary {
+  border-radius: 6px;
+  background: var(--accent-primary);
+  color: #fff;
+}
+
+.db-tb-icon-btn-primary:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+.db-tb-icon-btn-primary:disabled {
+  opacity: 0.4;
+}
+
+.db-execute-btn {
+  border-radius: 6px;
+  padding: 6px 18px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: opacity 0.12s ease;
+}
+
+.db-format-btn {
+  border-radius: 6px;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.db-tb-ddl-btn {
+  border-radius: 6px;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+/* --- 7. 表浏览工具栏 --- */
+.db-tb-table-toolbar {
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  padding: 6px 12px;
+}
+
+.db-tb-where-input input {
+  border-radius: 6px;
+  padding: 4px 10px;
+  transition: border-color 0.12s ease;
+}
+
+/* --- 8. 结果表格：铺满容器、无嵌套边框 --- */
+.db-table-wrapper {
+  border: none;
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.db-result-table thead th {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  padding: 7px 12px;
+  background: var(--bg-secondary);
+}
+
+.db-result-table td {
+  padding: 5px 12px;
+}
+
+/* 行数/耗时徽章 */
+.db-result-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-tertiary);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.db-result-meta b {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.db-result-bottom-bar {
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border-color);
+  padding: 6px 12px;
+}
+
+.db-page-btn {
+  border-radius: 5px;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.db-export-trigger {
+  border-radius: 6px;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+/* --- 9. SQL 编辑器容器 --- */
+.db-cm-editor {
+  border-radius: 6px;
+}
+
+/* --- 10. 弹框（DDL/SQL文件/文本查看） --- */
+.db-ddl-modal-overlay {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.db-ddl-modal {
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  background: var(--bg-primary);
+}
+
+.db-ddl-modal-header {
+  border-bottom: 1px solid var(--border-color);
+  padding: 10px 16px;
+}
+
+/* --- 11. 右键菜单 --- */
+.db-context-menu {
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  background: var(--bg-secondary);
+  padding: 4px;
+}
+
+.db-context-item {
+  padding: 6px 12px;
+  border-radius: 5px;
+  margin: 0;
+  transition: background 0.12s ease;
+}
+
+.db-context-sep {
+  margin: 4px 8px;
+  border-radius: 0;
+}
+
+/* --- 12. 历史下拉 --- */
+.db-history-dropdown {
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  background: var(--bg-secondary);
+}
+
+/* --- 13. 空状态 --- */
+.db-placeholder-fullscreen {
+  background: transparent;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.db-placeholder {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.db-empty-result {
+  border-radius: 8px;
+  border: 1px dashed var(--border-color);
+  background: var(--bg-secondary);
+}
+
+/* --- 14. sudo 开关：胶囊布局参数（圆角在基础层） --- */
+.sudo-switch-slider {
+  width: 34px;
+  height: 20px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.sudo-switch-slider::before {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.sudo-switch input:checked + .sudo-switch-slider::before {
+  transform: translateX(14px);
+}
+
+/* --- 15. 断开连接按钮 --- */
+.db-disconnect-btn-inline {
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+/* --- 16. 侧栏/主区分栏 resizer --- */
+.db-tb-resizer {
+  width: 1px;
+  background: var(--border-color);
+  transition: background 0.12s ease, width 0.12s ease;
+}
+
+.db-tb-resizer:hover {
+  background: var(--accent-primary);
+  width: 2px;
+}
+
+/* --- 17. 编辑器/结果分屏器 --- */
+.db-tb-query-splitter {
+  background: transparent;
+}
+
+.db-tb-query-splitter-line {
+  width: 40px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--border-color);
+  transition: background 0.12s ease;
+}
+
+.db-tb-query-splitter:hover .db-tb-query-splitter-line {
+  background: var(--accent-primary);
+}
+
+/* ========================================================================
+   === Image theme: ensure readability over wallpaper              ===
+   ======================================================================== */
+
+/* Frosted panels become solid in image themes (backdrop-filter removed project-wide) */
+html[data-bg-image="true"] .db-page-header,
+html[data-bg-image="true"] .db-config-bar,
+html[data-bg-image="true"] .db-tb-sidebar,
+html[data-bg-image="true"] .db-tb-tabbar,
+html[data-bg-image="true"] .db-tb-query-toolbar,
+html[data-bg-image="true"] .db-tb-table-toolbar,
+html[data-bg-image="true"] .db-result-bottom-bar {
+  background: var(--term-bg) !important;
+}
+
+/* Content areas: fully opaque for readability */
+html[data-bg-image="true"] .db-tb-data-area,
+html[data-bg-image="true"] .db-table-scroll,
+html[data-bg-image="true"] .db-table-wrapper {
+  background: var(--term-bg) !important;
+  background-color: var(--term-bg) !important;
+}
+
+html[data-bg-image="true"] .db-result-table {
+  background: var(--term-bg) !important;
+  background-color: var(--term-bg) !important;
+}
+
+html[data-bg-image="true"] .db-result-table thead th {
+  background: var(--term-bg) !important;
+  background-color: var(--term-bg) !important;
+}
+
+html[data-bg-image="true"] .db-result-table tbody td {
+  background: var(--term-bg) !important;
+  background-color: var(--term-bg) !important;
+}
+
+html[data-bg-image="true"] .db-result-table tbody tr:nth-child(even) td {
+  background-color: var(--term-bg) !important;
+  background-image: linear-gradient(rgba(128, 128, 128, 0.06), rgba(128, 128, 128, 0.06)) !important;
+}
+
+html[data-bg-image="true"] .db-result-table tbody tr:hover td {
+  background-color: var(--term-bg) !important;
+  background-image: linear-gradient(color-mix(in srgb, var(--accent-primary) 20%, transparent), color-mix(in srgb, var(--accent-primary) 20%, transparent)) !important;
+}
+
+/* Modals: opaque in image themes */
+html[data-bg-image="true"] .db-ddl-modal,
+html[data-bg-image="true"] .db-history-dropdown,
+html[data-bg-image="true"] .db-context-menu {
+  background: var(--term-bg) !important;
+  background-color: var(--term-bg) !important;
+}
+
+/* Connect area: opaque so wallpaper doesn't bleed through */
+html[data-bg-image="true"] .db-connect-area,
+html[data-bg-image="true"] .db-placeholder-fullscreen {
+  background: var(--term-bg) !important;
+  background-color: var(--term-bg) !important;
+}
+
+/* CodeMirror editor: opaque background */
+html[data-bg-image="true"] .db-cm-editor {
+  background: var(--term-bg) !important;
+  background-color: var(--term-bg) !important;
+}
+
+/* === Vertical connect form (replaces horizontal config bar) === */
+
+.db-connect-form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 20px 20px 32px;
+  background: var(--bg-primary);
+  overflow-y: auto;
+}
+
+.db-connect-form > * {
+  width: 100%;
+  max-width: 560px;
+}
+
+.db-form-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 20px;
+  margin-top: 8px;
+}
+
+.db-form-header svg {
+  opacity: 0.5;
+}
+
+.db-form-header-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.db-form-header-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.db-connect-form > .db-config-loading {
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 40px 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.db-connect-form > .db-config-loading::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--border-color);
+  border-top-color: var(--text-muted);
+  border-radius: 50%;
+  animation: db-config-spin 0.8s linear infinite;
+}
+
+.db-form-row {
+  margin-bottom: 14px;
+}
+
+.db-form-row > label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+}
+
+.db-form-row input[type="text"],
+.db-form-row input[type="password"],
+.db-form-row input[type="number"],
+.db-form-row select {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 13px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-family: inherit;
+  outline: none;
+  transition: all 0.15s;
+  box-sizing: border-box;
+}
+
+.db-form-row input:focus,
+.db-form-row select:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px rgba(10, 132, 255, 0.15);
+  background: var(--bg-primary);
+}
+
+.db-form-row input[type="number"]::-webkit-inner-spin-button,
+.db-form-row input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.db-form-row-2 {
+  display: flex;
+  gap: 12px;
+}
+
+.db-form-row-2 > div {
+  flex: 1;
+}
+
+.db-form-row-2 > div > label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+}
+
+.db-form-row-2 > div > input,
+.db-form-row-2 > div > select {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 13px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-family: inherit;
+  outline: none;
+  transition: all 0.15s;
+  box-sizing: border-box;
+}
+
+/* Password input with toggle button */
+.db-form-row-2 > div > .db-input-with-toggle {
+  display: flex;
+  align-items: center;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  transition: all 0.15s;
+  box-sizing: border-box;
+}
+
+.db-form-row-2 > div > .db-input-with-toggle:focus-within {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px rgba(10, 132, 255, 0.15);
+  background: var(--bg-primary);
+}
+
+.db-form-row-2 > div > .db-input-with-toggle input {
+  flex: 1;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0;
+}
+
+.db-form-row-2 > div > .db-input-with-toggle input:focus {
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+.db-toggle-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px 10px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: color 0.15s;
+}
+
+.db-toggle-btn:hover {
+  color: var(--text-primary);
+}
+
+.db-form-row-2 > div > input:focus,
+.db-form-row-2 > div > select:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px rgba(10, 132, 255, 0.15);
+  background: var(--bg-primary);
+}
+
+.db-form-row-2 > div > input[type="number"]::-webkit-inner-spin-button,
+.db-form-row-2 > div > input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.db-form-row .sudo-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.db-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+
+.db-connect-form .db-conn-error-box {
+  margin-bottom: 14px;
+}
+
+.db-connect-form .db-connect-btn {
+  padding: 8px 28px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--accent-primary, #0a84ff);
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+  min-height: 32px;
+  transition: opacity 0.15s;
+}
+
+.db-connect-form .db-connect-btn:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+.db-connect-form .db-connect-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Opaque connect form for image themes */
+html[data-bg-image="true"] .db-connect-form {
+  background: var(--term-bg) !important;
+  background-color: var(--term-bg) !important;
+}

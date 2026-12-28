@@ -1,0 +1,17 @@
+/* === Dshell 全局样式入口 ===
+   样式按面板拆分为 src/styles/*.css，由下方 @import 按原顺序串接。
+   14-overrides.css 为美化补丁（故意置后覆盖），新增全局覆盖请追加到该文件末尾。 */
+@import "./styles/01-base.css";
+@import "./styles/02-sidebar.css";
+@import "./styles/03-welcome.css";
+@import "./styles/04-ui.css";
+@import "./styles/05-terminal.css";
+@import "./styles/06-sftp.css";
+@import "./styles/07-settings.css";
+@import "./styles/08-titlebar-process.css";
+@import "./styles/09-transfer.css";
+@import "./styles/10-docker.css";
+@import "./styles/11-ftp-misc.css";
+@import "./styles/12-toolbox.css";
+@import "./styles/13-extras.css";
+@import "./styles/14-overrides.css";

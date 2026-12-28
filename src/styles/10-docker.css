@@ -1,0 +1,1866 @@
+/* === Docker Panel === */
+
+/* Full-page docker layout (used when docker management is opened as a tab) */
+.docker-page {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-secondary);
+}
+
+.docker-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.docker-page-header h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.dialog-docker {
+width: 1200px;
+max-width: 96vw;
+max-height: 95vh;
+height: 92vh;
+display: flex;
+flex-direction: column;
+overflow: hidden;
+}
+
+/* Header 浣跨敤绾壊搴曪紝涓庡叾浠栧脊妗嗙粺涓€锛堝幓鎺夋笎鍙橈級 */
+
+.docker-header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.docker-status-badge {
+  font-size: 11px;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.docker-status-badge.running {
+  background: color-mix(in srgb, var(--accent-success) 14%, transparent);
+  color: var(--accent-success);
+  border-color: color-mix(in srgb, var(--accent-success) 32%, transparent);
+}
+
+.docker-status-badge.stopped {
+  background: color-mix(in srgb, var(--accent-danger) 14%, transparent);
+  color: var(--accent-danger);
+  border-color: color-mix(in srgb, var(--accent-danger) 32%, transparent);
+}
+
+/* Tab bar */
+.docker-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 0 12px;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  overflow-x: auto;
+}
+
+.docker-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+.docker-tab:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.docker-tab.active {
+  color: var(--accent-primary);
+  border-bottom-color: var(--accent-primary);
+}
+
+.docker-tab-icon {
+  display: flex;
+  align-items: center;
+  color: var(--text-muted);
+  transition: color 0.15s;
+}
+
+.docker-tab.active .docker-tab-icon {
+  color: var(--accent-primary);
+}
+
+.docker-tab-badge {
+  background: var(--bg-active);
+  color: var(--text-primary);
+  font-size: var(--font-size-2xs);
+  padding: 1px 7px;
+  border-radius: 10px;
+  min-width: 18px;
+  text-align: center;
+}
+
+.docker-tab.active .docker-tab-badge {
+  background: var(--accent-primary);
+  color: #fff;
+}
+
+/* Body */
+.docker-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+  min-height: 500px;
+  position: relative;
+}
+
+.docker-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* 鍔犺浇杞湀鍔ㄧ敾 */
+.docker-loading-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--border-color);
+  border-top-color: var(--accent-primary);
+  border-radius: 50%;
+  animation: docker-spin 0.8s linear infinite;
+}
+
+/* 鍒锋柊鎸夐挳鍔犺浇鎬佹棆杞?*/
+.docker-spin {
+  display: flex;
+  animation: docker-spin 0.8s linear infinite;
+}
+
+@keyframes docker-spin {
+  to { transform: rotate(360deg); }
+}
+
+.docker-error {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--accent-danger);
+  font-size: 14px;
+}
+
+.docker-retry-btn {
+  margin-top: 12px;
+}
+
+/* Toast */
+.docker-toast {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 10px 20px;
+  font-size: 13px;
+  color: var(--text-primary);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  max-width: 80%;
+  z-index: 10;
+  user-select: text;
+}
+
+/* --- Overview Tab --- */
+.docker-overview {
+  padding: 20px;
+}
+
+.docker-count-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.docker-count-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color-light);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+
+/* 缁熻鍗¤涔夎壊鐐癸細鎬绘暟钃?/ 杩愯涓豢 / 宸插仠姝㈢伆 / 闀滃儚绱?*/
+.docker-count-card::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+}
+
+.docker-count-card:nth-child(2)::before { background: var(--accent-success); }
+.docker-count-card:nth-child(3)::before { background: var(--text-muted); }
+.docker-count-card:nth-child(4)::before { background: #b07cf0; }
+
+.docker-count-value {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.docker-count-label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.docker-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.docker-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border-color-light);
+}
+
+.docker-info-row:nth-child(odd) {
+  border-right: 1px solid var(--border-color-light);
+}
+
+.docker-info-row:nth-last-child(-n+2) {
+  border-bottom: none;
+}
+
+.docker-info-label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.docker-info-value {
+  font-size: 13px;
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 240px;
+}
+/* 长值（如镜像加速源 URL 列表）可换行完整展示 */
+.docker-info-value.wrap {
+  white-space: normal;
+  word-break: break-all;
+  max-width: none;
+}
+
+/* --- Filter bar --- */
+.docker-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.docker-search-input {
+  flex: 1;
+  padding: 6px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 13px;
+  outline: none;
+  font-family: inherit;
+}
+
+.docker-search-input:focus {
+  border-color: var(--accent-primary);
+}
+
+/* 寮€鍏宠瀹瑰櫒锛氳嚜缁?toggle-switch + 鏂囧瓧鏍囩 */
+.docker-switch-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.docker-count-text {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* --- Table --- */
+.docker-table {
+  display: flex;
+  flex-direction: column;
+}
+
+.docker-table-header {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+  /* 琛ㄥご鍚搁《锛氳〃鏍煎湪 docker-body 婊氬姩娴佸唴锛屾粴鍔ㄥ悗琛ㄥご淇濇寔鍙 */
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.docker-table-body {
+overflow-y: auto;
+max-height: none;
+flex: 1;
+}
+
+.docker-table-row {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border-color-light);
+  font-size: 12px;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.docker-table-row:hover {
+  background: var(--bg-hover);
+}
+
+.docker-table-row.expanded {
+  background: var(--bg-hover);
+}
+
+.docker-table-row-group {
+  border-bottom: 1px solid var(--border-color-light);
+}
+
+/* Column widths for container table */
+.docker-container-table .docker-col-name { flex: 2; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.docker-container-table .docker-col-cid { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; }
+.docker-container-table .docker-col-image { flex: 2; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.docker-container-table .docker-col-state { flex: 1.5; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.docker-container-table .docker-col-ports { flex: 2; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.docker-container-table .docker-col-actions { flex: 2.2; min-width: 0; display: flex; gap: 2px; justify-content: flex-end; }
+
+/* Column widths for image table */
+.docker-image-table .docker-col-repo { flex: 3; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.docker-image-table .docker-col-tag { flex: 1.5; min-width: 0; }
+.docker-image-table .docker-col-id { flex: 1.5; min-width: 0; }
+.docker-image-table .docker-col-created { flex: 2; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.docker-image-table .docker-col-size { flex: 1; min-width: 0; }
+.docker-image-table .docker-col-actions { flex: 1.5; min-width: 0; display: flex; gap: 4px; }
+
+/* Column widths for network table */
+.docker-network-table .docker-col-net-name { flex: 2.5; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.docker-network-table .docker-col-net-id { flex: 1.5; min-width: 0; }
+.docker-network-table .docker-col-driver { flex: 1.5; min-width: 0; }
+.docker-network-table .docker-col-scope { flex: 1; min-width: 0; }
+.docker-network-table .docker-col-created { flex: 2; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Column widths for volume table */
+.docker-volume-table .docker-col-vol-name { flex: 2; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.docker-volume-table .docker-col-driver { flex: 1; min-width: 0; }
+.docker-volume-table .docker-col-mountpoint { flex: 3; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.docker-volume-table .docker-col-created { flex: 2; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.docker-volume-table .docker-col-size { flex: 1; min-width: 0; }
+.docker-volume-table .docker-col-actions { flex: 1.5; min-width: 0; display: flex; gap: 4px; }
+
+/* Common column helpers */
+.docker-table .mono {
+  font-family: var(--font-family);
+  font-size: 11px;
+}
+
+.docker-name-text {
+  font-weight: 500;
+}
+
+.docker-status-text {
+  font-size: var(--font-size-2xs);
+  color: var(--text-muted);
+}
+
+.docker-stats-dim {
+  color: var(--text-muted);
+}
+
+/* State badges */
+.docker-state-badge {
+  display: inline-block;
+  font-size: var(--font-size-2xs);
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-weight: 500;
+  text-transform: capitalize;
+  white-space: nowrap;
+  width: fit-content;
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+
+.docker-state-badge.running {
+  background: color-mix(in srgb, var(--accent-success) 14%, transparent);
+  color: var(--accent-success);
+}
+
+.docker-state-badge.stopped {
+  background: color-mix(in srgb, var(--accent-danger) 14%, transparent);
+  color: var(--accent-danger);
+}
+
+.docker-state-badge.paused {
+  background: color-mix(in srgb, var(--accent-warning) 14%, transparent);
+  color: var(--accent-warning);
+}
+
+.docker-state-badge.created {
+  background: color-mix(in srgb, var(--accent-primary) 14%, transparent);
+  color: var(--accent-primary);
+}
+
+/* Tag badge */
+.docker-tag-badge {
+  display: inline-block;
+  font-size: 11px;
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  font-family: var(--font-family);
+}
+
+/* Action buttons 鈥?24px 鍥炬爣鎸夐挳锛圫VG 鍐呭 + title 鎻愮ず锛夛紝琛岄珮缁熶竴涓嶆崲琛?*/
+.docker-action-btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.1s, color 0.1s, border-color 0.1s;
+  flex-shrink: 0;
+}
+
+.docker-action-btn:hover {
+  background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
+  color: var(--accent-primary);
+  border-color: color-mix(in srgb, var(--accent-primary) 40%, transparent);
+}
+
+.docker-action-btn.start {
+  color: var(--accent-success);
+}
+
+.docker-action-btn.start:hover {
+  background: color-mix(in srgb, var(--accent-success) 14%, transparent);
+  color: var(--accent-success);
+  border-color: color-mix(in srgb, var(--accent-success) 40%, transparent);
+}
+
+.docker-action-btn.stop {
+  color: var(--accent-warning);
+}
+
+.docker-action-btn.stop:hover {
+  background: color-mix(in srgb, var(--accent-warning) 14%, transparent);
+  color: var(--accent-warning);
+  border-color: color-mix(in srgb, var(--accent-warning) 40%, transparent);
+}
+
+.docker-action-btn.danger {
+  color: var(--accent-danger);
+}
+
+.docker-action-btn.danger:hover {
+  background: color-mix(in srgb, var(--accent-danger) 14%, transparent);
+  color: var(--accent-danger);
+  border-color: color-mix(in srgb, var(--accent-danger) 40%, transparent);
+}
+
+/* Action loading overlay 鈥?covers docker-body, blocks all interaction */
+@keyframes docker-progress {
+  0% { width: 0%; }
+  50% { width: 70%; }
+  100% { width: 100%; }
+}
+
+@keyframes sftp-pulse {
+0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
+40% { opacity: 1; transform: scale(1.1); }
+}
+
+@keyframes sftp-slide {
+0% { left: -40%; }
+100% { left: 100%; }
+}
+
+.docker-action-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  z-index: 100;
+  cursor: wait;
+}
+
+.docker-action-overlay-text {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+}
+
+.docker-progress-bar {
+  width: 180px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.docker-progress-bar-fill {
+  height: 100%;
+  background: var(--accent-primary);
+  border-radius: 2px;
+  animation: docker-progress 1.2s ease-in-out infinite;
+}
+
+/* Expanded row */
+.docker-row-expanded {
+  padding: 12px 16px;
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border-color-light);
+}
+
+.docker-expanded-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 24px;
+  margin-bottom: 12px;
+}
+
+.docker-expanded-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.docker-expanded-label {
+  font-size: var(--font-size-2xs);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.docker-expanded-value {
+  font-size: 12px;
+  color: var(--text-primary);
+  word-break: break-all;
+}
+
+.docker-expanded-value.mono {
+  font-family: var(--font-family);
+  font-size: 11px;
+}
+
+.docker-inspect-btn {
+  padding: 6px 14px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.1s;
+}
+
+.docker-inspect-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--accent-primary);
+}
+
+/* Stats split (CPU / memory on separate lines) */
+.docker-stats-split {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.docker-stats-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+}
+
+.docker-stats-label {
+  color: var(--text-muted);
+  font-size: var(--font-size-2xs);
+  min-width: 28px;
+}
+
+/* Log search bar */
+.docker-logs-search-bar {
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  gap: 8px;
+}
+
+/* Compose service actions column 鈥?鎸夐挳闈犲彸瀵归綈 */
+.docker-compose-svc-header span:nth-child(6) { flex: 1; text-align: right; }
+.docker-compose-svc-row span:nth-child(6) { flex: 1; display: flex; gap: 2px; justify-content: flex-end; }
+
+.docker-svc-actions {
+  display: flex;
+  gap: 4px;
+}
+/* --- Compose Tab --- */
+.docker-compose {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.docker-compose-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.docker-compose-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.docker-compose-header:hover {
+  background: var(--bg-hover);
+}
+
+.docker-compose-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--text-muted);
+}
+
+.docker-compose-status-dot.running {
+  background: var(--accent-success);
+}
+
+.docker-compose-status-dot.stopped {
+  background: var(--text-muted);
+}
+
+.docker-compose-name {
+  font-weight: 500;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.docker-compose-status {
+  font-size: 12px;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.docker-compose-config {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: var(--font-family);
+  background: var(--bg-tertiary);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.docker-compose-expand {
+  display: flex;
+  align-items: center;
+  color: var(--text-muted);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.docker-compose-actions {
+  display: flex;
+  gap: 4px;
+  padding: 0 16px 12px;
+  justify-content: flex-end;
+}
+
+/* Compose 椤圭洰鎿嶄綔鎸夐挳 鈥?涓庡鍣ㄨ鍚屾 24px 鍥炬爣鎸夐挳 */
+.docker-compose-btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.1s, color 0.1s, border-color 0.1s;
+  flex-shrink: 0;
+}
+
+.docker-compose-btn:hover {
+  background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
+  color: var(--accent-primary);
+  border-color: color-mix(in srgb, var(--accent-primary) 40%, transparent);
+}
+
+.docker-compose-btn.start {
+  color: var(--accent-success);
+}
+
+.docker-compose-btn.start:hover {
+  background: color-mix(in srgb, var(--accent-success) 14%, transparent);
+  color: var(--accent-success);
+  border-color: color-mix(in srgb, var(--accent-success) 40%, transparent);
+}
+
+.docker-compose-btn.stop {
+  color: var(--accent-warning);
+}
+
+.docker-compose-btn.stop:hover {
+  background: color-mix(in srgb, var(--accent-warning) 14%, transparent);
+  color: var(--accent-warning);
+  border-color: color-mix(in srgb, var(--accent-warning) 40%, transparent);
+}
+
+.docker-compose-btn.danger {
+  color: var(--accent-danger);
+}
+
+.docker-compose-btn.danger:hover {
+  background: color-mix(in srgb, var(--accent-danger) 14%, transparent);
+  color: var(--accent-danger);
+  border-color: color-mix(in srgb, var(--accent-danger) 40%, transparent);
+}
+
+.docker-compose-services {
+  border-top: 1px solid var(--border-color-light);
+  padding: 8px 16px 12px;
+}
+
+.docker-compose-svc-header {
+  display: flex;
+  padding: 6px 0;
+  font-size: var(--font-size-2xs);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  border-bottom: 1px solid var(--border-color-light);
+}
+
+.docker-compose-svc-header span:nth-child(1) { flex: 1.5; }
+.docker-compose-svc-header span:nth-child(2) { flex: 2; }
+.docker-compose-svc-header span:nth-child(3) { flex: 2; }
+.docker-compose-svc-header span:nth-child(4) { flex: 1; }
+.docker-compose-svc-header span:nth-child(5) { flex: 2; }
+
+.docker-compose-svc-row {
+  display: flex;
+  padding: 6px 0;
+  font-size: 12px;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-color-light);
+  align-items: center;
+}
+
+.docker-compose-svc-row:last-child {
+  border-bottom: none;
+}
+
+.docker-compose-svc-row span:nth-child(1) { flex: 1.5; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.docker-compose-svc-row span:nth-child(2) { flex: 2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.docker-compose-svc-row span:nth-child(3) { flex: 2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.docker-compose-svc-row span:nth-child(4) { flex: 1; }
+.docker-compose-svc-row span:nth-child(5) { flex: 2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.docker-compose-no-svc {
+  padding: 16px 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* --- Logs dialog --- */
+.docker-logs-overlay {
+  z-index: 1001;
+}
+
+/* 鏃ュ織寮规鍙繚鐣欒緭鍑哄尯涓€涓粴鍔ㄥ鍣細
+   澶栧眰 .docker-body 涓嶅啀婊氬姩锛堥伩鍏嶅嚭鐜扮浜屽眰婊氬姩鏉★級锛屾粴鍔ㄦ潯璐翠綇寮规鍙崇紭 */
+.docker-logs-dialog .docker-body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.docker-logs-dialog .docker-logs-output {
+  max-height: none; /* 楂樺害浜ょ粰 flex 甯冨眬鍒嗛厤锛屾粴鍔ㄧ粺涓€鐢辫緭鍑哄尯澶勭悊 */
+  min-height: 0;
+}
+
+.docker-logs-dialog {
+display: flex;
+flex-direction: column;
+overflow: hidden;
+background: var(--bg-secondary);
+border: 1px solid var(--border-color);
+}
+
+.docker-tail-select {
+  padding: 4px 8px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+.docker-logs-output {
+font-family: var(--font-family);
+font-size: 13px;
+color: var(--text-primary);
+background: var(--bg-primary);
+padding: 12px 16px;
+overflow: auto;
+white-space: pre-wrap;
+word-break: break-all;
+line-height: 1.6;
+flex: 1;
+max-height: 78vh;
+user-select: text;
+}
+
+/* 缁嗘粴鍔ㄦ潯 */
+.docker-logs-output::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.docker-logs-output::-webkit-scrollbar-track {
+  background: transparent;
+}
+.docker-logs-output::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+.docker-logs-output::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+.docker-log-line {
+white-space: pre-wrap;
+word-break: break-all;
+min-height: 20px;
+display: flex;
+align-items: flex-start;
+}
+
+.docker-log-linenum {
+display: inline-block;
+min-width: 48px;
+padding-right: 12px;
+text-align: right;
+color: var(--text-muted);
+user-select: none;
+font-size: 11px;
+line-height: 1.6;
+flex-shrink: 0;
+border-right: 1px solid var(--border-color-light);
+margin-right: 12px;
+}
+
+.docker-log-content {
+flex: 1;
+min-width: 0;
+}
+
+.docker-log-error {
+color: #ff453a;
+}
+
+.docker-log-warn {
+color: #ffd60a;
+}
+
+.docker-log-info {
+color: #4a9eff;
+}
+
+.docker-log-debug {
+color: var(--text-muted);
+}
+
+.docker-log-highlight {
+background: rgba(255, 213, 0, 0.25);
+color: inherit;
+border-radius: 2px;
+padding: 0 1px;
+}
+
+.docker-search-count {
+font-size: 11px;
+color: var(--text-muted);
+white-space: nowrap;
+min-width: 50px;
+text-align: center;
+}
+
+.docker-overview-copy-row {
+display: flex;
+justify-content: flex-end;
+padding: 0 16px 8px;
+}
+
+.docker-copy-btn {
+padding: 4px 12px;
+font-size: 12px;
+background: var(--bg-tertiary);
+border: 1px solid var(--border-color);
+border-radius: var(--radius-sm);
+color: var(--text-secondary);
+cursor: pointer;
+font-family: inherit;
+transition: all 0.15s;
+}
+
+.docker-copy-btn:hover {
+background: var(--bg-hover);
+color: var(--text-primary);
+border-color: var(--accent-primary);
+}
+
+/* --- Inspect dialog --- */
+.docker-inspect-overlay {
+  z-index: 1001;
+}
+
+.docker-inspect-dialog {
+width: 1100px;
+max-width: 96vw;
+max-height: 92vh;
+display: flex;
+flex-direction: column;
+border-radius: 16px;
+overflow: hidden;
+}
+
+/* 标题行容器名（mono 突出容器标识） */
+.docker-inspect-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.3;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 工具条：概要/完整信息切换 + 复制 */
+.docker-inspect-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+  background: var(--bg-primary);
+}
+
+.docker-inspect-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.docker-inspect-json {
+font-family: var(--font-mono);
+font-size: 12px;
+color: var(--text-primary);
+background: var(--bg-primary);
+padding: 14px 18px;
+white-space: pre-wrap;
+word-break: break-all;
+line-height: 1.6;
+user-select: text;
+}
+
+/* 完整信息 JSON 语法着色：键名蓝 / 字符串绿 / 数字橙 / 布尔与 null 品红 */
+.docker-inspect-json .json-key {
+  color: var(--accent-primary, #89b4fa);
+}
+.docker-inspect-json .json-str {
+  color: var(--accent-success, #a6e3a1);
+}
+.docker-inspect-json .json-num {
+  color: var(--accent-warning, #fab387);
+}
+.docker-inspect-json .json-bool {
+  color: var(--accent-danger, #f38ba8);
+}
+
+/* Container inspect summary view：响应式卡片网格，多行值跨全宽 */
+/* 滚动统一交给外层 .docker-body，此处不再自建滚动条（避免双重滚动） */
+.docker-inspect-summary {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+gap: 10px;
+padding: 14px 16px;
+align-content: start;
+}
+
+/* 详情弹框：滚动条内移 4px，避免盖住右下角 resize 手柄 */
+.docker-inspect-dialog .docker-body {
+  border-right: 4px solid transparent;
+}
+
+.docker-inspect-summary-item {
+display: flex;
+flex-direction: column;
+gap: 6px;
+padding: 12px 14px;
+background: color-mix(in srgb, var(--text-primary) 3%, var(--bg-primary));
+border: 1px solid var(--border-color);
+border-radius: 10px;
+transition: border-color 0.15s, background 0.15s;
+}
+
+.docker-inspect-summary-item:hover {
+border-color: color-mix(in srgb, var(--accent-primary) 40%, var(--border-color));
+background: color-mix(in srgb, var(--accent-primary) 4%, var(--bg-primary));
+}
+
+/* 端口绑定/环境变量等多行值占满整行，避免窄卡片内横向拥挤 */
+.docker-inspect-summary-item.span-full {
+grid-column: 1 / -1;
+}
+
+.docker-inspect-summary-label {
+font-size: 10.5px;
+font-weight: 600;
+color: var(--text-muted);
+letter-spacing: 0.4px;
+min-width: 0;
+flex-shrink: 0;
+line-height: 1.3;
+}
+
+.docker-inspect-summary-value {
+font-family: var(--font-mono);
+font-size: 12.5px;
+color: var(--text-primary);
+white-space: pre-wrap;
+word-break: break-all;
+margin: 0;
+flex: 1;
+user-select: text;
+-webkit-user-select: text;
+line-height: 1.55;
+}
+
+.docker-inspect-json {
+user-select: text;
+-webkit-user-select: text;
+}
+
+.btn-icon.active {
+background: var(--bg-active);
+color: var(--accent-primary);
+}
+
+.docker-tab-btn {
+padding: 4px 12px;
+font-size: 12px;
+background: var(--bg-tertiary);
+border: 1px solid var(--border-color);
+border-radius: var(--radius-sm);
+color: var(--text-secondary);
+cursor: pointer;
+font-family: inherit;
+transition: all 0.15s;
+}
+
+.docker-tab-btn:hover {
+background: var(--bg-hover);
+color: var(--text-primary);
+}
+
+.docker-tab-btn.active {
+background: var(--accent-primary);
+color: white;
+border-color: var(--accent-primary);
+}
+
+.docker-log-line.current-match {
+background: rgba(255, 213, 0, 0.15);
+border-left: 3px solid #ffd60a;
+}
+
+/* --- Compose file editor --- */
+.docker-editor-overlay {
+  z-index: 1001;
+}
+
+.docker-editor-dialog {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 60px rgba(0, 0, 0, 0.3);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.docker-editor-header {
+  padding: 6px 16px !important;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.docker-editor-header h2 {
+  font-size: 14px;
+  margin: 0;
+}
+
+.docker-editor-header .btn-icon {
+  margin-left: auto;
+}
+
+.docker-editor-body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.docker-editor-gutter {
+  width: 50px;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: var(--bg-tertiary);
+  border-right: 1px solid var(--border-color);
+  user-select: none;
+  text-align: right;
+}
+
+.docker-editor-gutter pre {
+  margin: 0;
+  padding: 8px 8px 8px 4px;
+  font-family: var(--font-family);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  white-space: pre;
+  text-align: right;
+}
+
+.docker-compose-editor {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border: none;
+  outline: none;
+  resize: none;
+  padding: 8px 16px;
+  font-family: var(--font-family);
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre;
+  overflow: auto;
+  tab-size: 2;
+}
+
+.docker-compose-editor:disabled {
+  opacity: 0.6;
+}
+
+.docker-editor-footer {
+  padding: 6px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  flex-shrink: 0;
+}
+
+.docker-editor-status {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* --- Docker button in sidebar --- */
+.docker-sidebar-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 12px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+  margin: 8px 12px;
+}
+
+.docker-sidebar-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--accent-primary);
+}
+
+.docker-sidebar-btn.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Modern feature buttons 鈥?pill style */
+.sidebar-feature-btns {
+  display: flex;
+  gap: 6px;
+  padding: 0 12px;
+  margin-bottom: 8px;
+}
+
+.sidebar-feature-btn {
+  flex: 1;
+  padding: 5px 0;
+  font-size: 11px;
+  font-weight: 600;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+  opacity: 0.7;
+}
+
+.sidebar-feature-btn:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+.sidebar-feature-btn.docker-btn {
+  background: rgba(13, 116, 229, 0.15);
+  color: #4a9eff;
+}
+
+.sidebar-feature-btn.mysql-btn {
+  background: rgba(245, 158, 11, 0.15);
+  color: #f59e0b;
+}
+
+.sidebar-feature-btn.redis-btn {
+  background: rgba(220, 56, 45, 0.15);
+  color: #dc382d;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .docker-count-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .docker-info-grid {
+    grid-template-columns: 1fr;
+  }
+  .docker-info-row:nth-child(odd) {
+    border-right: none;
+  }
+  .dialog-docker {
+    width: 100vw;
+    border-radius: 0;
+  }
+}
+
+/* ========================================================================
+   === Docker Apple-Style Redesign 鈥?Frosted glass, vibrancy, depth ===
+   === Layered on top of existing Docker rules.                       ===
+   ======================================================================== */
+
+/* --- 1. Page container & header 鈥?frosted glass vibrancy --- */
+.docker-page {
+  background: transparent;
+}
+
+.docker-page-header {
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  padding: 14px 24px;
+}
+
+.docker-page-header h2 {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+.docker-header-title {
+  gap: 12px;
+}
+
+.docker-status-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.2px;
+  border: 1px solid color-mix(in srgb, var(--border-color) 50%, transparent);
+}
+
+.docker-status-badge.running {
+  background: color-mix(in srgb, var(--accent-success) 12%, transparent);
+  color: var(--accent-success);
+  border-color: color-mix(in srgb, var(--accent-success) 30%, transparent);
+}
+
+.docker-status-badge.stopped {
+  background: color-mix(in srgb, var(--accent-danger) 12%, transparent);
+  color: var(--accent-danger);
+  border-color: color-mix(in srgb, var(--accent-danger) 30%, transparent);
+}
+
+/* --- 2. Tab bar 鈥?segmented control锛堝疄鑹诧級 --- */
+.docker-tabs {
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  padding: 6px 16px;
+  gap: 4px;
+}
+
+.docker-tab {
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 10px;
+  border: none;
+  border-bottom: none;
+  transition: all 0.25s cubic-bezier(0.25, 0.8, 0.3, 1);
+}
+
+.docker-tab:hover {
+  background: color-mix(in srgb, var(--text-primary) 6%, transparent);
+  color: var(--text-primary);
+}
+
+.docker-tab.active {
+  color: var(--accent-primary);
+  background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
+}
+
+.docker-tab.active {
+  border-bottom: none;
+}
+
+.docker-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 18px;
+  right: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent-primary);
+}
+
+.docker-tab {
+  position: relative;
+}
+
+.docker-tab-badge {
+  font-size: var(--font-size-2xs);
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 10px;
+  min-width: 18px;
+  background: color-mix(in srgb, var(--bg-active) 70%, transparent);
+}
+
+.docker-tab.active .docker-tab-badge {
+  background: var(--accent-primary);
+  color: #fff;
+}
+
+/* --- 3. Body & loading states --- */
+.docker-body {
+  background: transparent;
+}
+
+.docker-loading {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+  padding: 80px 20px;
+}
+
+.docker-error {
+  font-size: 14px;
+  padding: 48px 20px;
+}
+
+/* --- 4. Toast 鈥?solid pill --- */
+.docker-toast {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 0;
+  padding: 10px 24px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  animation: docker-toast-in 0.3s cubic-bezier(0.25, 0.8, 0.3, 1);
+}
+
+@keyframes docker-toast-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* --- 5. Overview cards 鈥?Apple-style rounded cards with depth --- */
+.docker-overview {
+  padding: 24px;
+}
+
+.docker-overview-copy-row {
+  padding: 0 4px 12px;
+}
+
+.docker-copy-btn {
+  border-radius: 16px;
+  padding: 5px 16px;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.25s cubic-bezier(0.25, 0.8, 0.3, 1);
+}
+
+.docker-count-cards {
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.docker-count-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color-light);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.docker-count-card:hover {
+  border-color: color-mix(in srgb, var(--accent-primary) 30%, transparent);
+}
+
+.docker-count-value {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.docker-count-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.docker-info-grid {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.docker-info-row {
+  padding: 12px 18px;
+  transition: background 0.15s ease;
+}
+
+.docker-info-row:hover {
+  background: color-mix(in srgb, var(--text-primary) 3%, transparent);
+}
+
+.docker-info-label {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.docker-info-value {
+  font-size: 13px;
+}
+
+/* --- 6. Filter bar 鈥?solid --- */
+.docker-filter-bar {
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  padding: 12px 20px;
+  gap: 14px;
+}
+
+.docker-search-input {
+  border-radius: 6px;
+  padding: 7px 14px;
+  font-size: 13px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  transition: all 0.2s;
+}
+
+.docker-search-input:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 16%, transparent);
+}
+
+/* --- 7. Table 鈥?solid sticky header --- */
+.docker-table-header {
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  padding: 10px 20px;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.docker-table-row {
+  padding: 10px 20px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-color-light) 50%, transparent);
+  transition: all 0.15s ease;
+}
+
+.docker-table-row:hover {
+  background: color-mix(in srgb, var(--text-primary) 4%, transparent);
+}
+
+.docker-table-row-group {
+  border-bottom: 1px solid color-mix(in srgb, var(--border-color-light) 50%, transparent);
+}
+
+/* --- 8. State badges 鈥?refined pills --- */
+.docker-state-badge {
+  font-size: var(--font-size-2xs);
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 12px;
+  letter-spacing: 0.3px;
+}
+
+.docker-state-badge.running {
+  background: color-mix(in srgb, var(--accent-success) 12%, transparent);
+  color: var(--accent-success);
+}
+
+.docker-state-badge.stopped {
+  background: color-mix(in srgb, var(--accent-danger) 12%, transparent);
+  color: var(--accent-danger);
+}
+
+.docker-state-badge.paused {
+  background: color-mix(in srgb, var(--accent-warning) 12%, transparent);
+  color: var(--accent-warning);
+}
+
+.docker-state-badge.created {
+  background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
+  color: var(--accent-primary);
+}
+
+/* --- 9. Tag badge --- */
+.docker-tag-badge {
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* --- 10/11. Action & compose buttons: 宸插洖褰掔粺涓€鍥炬爣鎸夐挳鏍峰紡锛屽垹闄?Apple pill 瑕嗙洊 --- */
+
+.docker-compose {
+  padding: 20px;
+  gap: 14px;
+}
+
+.docker-compose-name {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.docker-compose-config {
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 11px;
+}
+
+.docker-compose-services {
+  border-top: 1px solid color-mix(in srgb, var(--border-color-light) 50%, transparent);
+  padding: 10px 18px 14px;
+}
+
+.docker-compose-svc-header {
+  letter-spacing: 0.4px;
+  font-weight: 600;
+  padding: 8px 0;
+}
+
+.docker-compose-svc-row {
+  padding: 8px 0;
+  font-size: 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-color-light) 40%, transparent);
+}
+
+.docker-compose-svc-row:hover {
+  background: color-mix(in srgb, var(--text-primary) 3%, transparent);
+}
+
+/* --- 12. Action overlay 鈥?plain dim layer锛堢鐢?backdrop-filter锛?--- */
+.docker-action-overlay {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* --- 13. Logs dialog 鈥?瀹炶壊锛屼笌鍏ㄥ眬 dialog 涓€鑷?--- */
+.docker-logs-dialog {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.docker-logs-search-bar {
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  padding: 10px 18px;
+  gap: 10px;
+}
+
+.docker-logs-output {
+  background: var(--bg-primary);
+  border-radius: 0;
+  padding: 14px 18px;
+  line-height: 1.6;
+}
+
+.docker-tail-select {
+  border-radius: 8px;
+  padding: 5px 10px;
+  transition: all 0.2s ease;
+}
+
+.docker-log-line.current-match {
+  border-radius: 4px;
+  border-left: 3px solid var(--accent-warning);
+}
+
+/* --- 14. Inspect dialog 鈥?瀹炶壊 --- */
+.docker-inspect-dialog {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.docker-inspect-summary-item:hover {
+  background: color-mix(in srgb, var(--text-primary) 2%, transparent);
+}
+
+.docker-tab-btn {
+  border-radius: 8px;
+  padding: 5px 14px;
+  font-weight: 500;
+  transition: all 0.2s cubic-bezier(0.25, 0.8, 0.3, 1);
+}
+
+/* --- 15. Compose file editor 鈥?瀹炶壊 --- */
+.docker-editor-dialog {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.docker-editor-gutter {
+  background: var(--bg-tertiary);
+}
+
+.docker-editor-footer {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+}
+
+/* --- 17. Refresh button hover --- */
+.docker-page .btn-icon {
+  border-radius: 10px;
+  transition: all 0.2s cubic-bezier(0.25, 0.8, 0.3, 1);
+}
+
+.docker-page .btn-icon:hover {
+  background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
+  color: var(--accent-primary);
+}
+
+/* ========================================================================
+   === Image theme: ensure Docker readability over wallpaper       ===
+   ======================================================================== */
+
+/* 椤堕儴鍖哄煙鍦ㄥ浘鐗囦富棰樹笅浣跨敤瀹炶壊锛坆ackdrop-filter 宸插叏椤圭洰绉婚櫎锛?*/
+html[data-bg-image="true"] .docker-page-header,
+html[data-bg-image="true"] .docker-header,
+html[data-bg-image="true"] .docker-tabs,
+html[data-bg-image="true"] .docker-filter-bar,
+html[data-bg-image="true"] .docker-logs-search-bar {
+  background: var(--term-bg) !important;
+}
+
+/* Content areas: fully opaque for readability */
+html[data-bg-image="true"] .docker-body,
+html[data-bg-image="true"] .docker-overview,
+html[data-bg-image="true"] .docker-containers,
+html[data-bg-image="true"] .docker-images,
+html[data-bg-image="true"] .docker-compose,
+html[data-bg-image="true"] .docker-networks,
+html[data-bg-image="true"] .docker-volumes {
+  background: var(--term-bg) !important;
+  background-color: var(--term-bg) !important;
+}
+
+/* Cards: opaque in image themes */
+html[data-bg-image="true"] .docker-count-card,
+html[data-bg-image="true"] .docker-info-grid,
+html[data-bg-image="true"] .docker-compose-card {
+  background: var(--term-bg) !important;
+  background-color: var(--term-bg) !important;
+}
+
+/* Table: opaque rows for readability */
+html[data-bg-image="true"] .docker-table-header,
+html[data-bg-image="true"] .docker-table-row,
+html[data-bg-image="true"] .docker-table-row-group {
+  background: var(--term-bg) !important;
+  background-color: var(--term-bg) !important;
+}
+
+html[data-bg-image="true"] .docker-table-row:hover {
+  background-color: var(--term-bg) !important;
+  background-image: linear-gradient(rgba(128, 128, 128, 0.08), rgba(128, 128, 128, 0.08)) !important;
+}
+
+/* Logs output: opaque */
+html[data-bg-image="true"] .docker-logs-output,
+html[data-bg-image="true"] .docker-inspect-json,
+html[data-bg-image="true"] .docker-inspect-summary {
+  background: var(--term-bg) !important;
+  background-color: var(--term-bg) !important;
+}
+
+/* Dialogs: opaque in image themes */
+html[data-bg-image="true"] .docker-logs-dialog,
+html[data-bg-image="true"] .docker-inspect-dialog,
+html[data-bg-image="true"] .docker-editor-dialog {
+  background: var(--term-bg) !important;
+  background-color: var(--term-bg) !important;
+}
+
+/* Toast: opaque */
+html[data-bg-image="true"] .docker-toast {
+  background: var(--term-bg) !important;
+  background-color: var(--term-bg) !important;
+}
+
+/* Editor: opaque */
+html[data-bg-image="true"] .docker-compose-editor,
+html[data-bg-image="true"] .docker-editor-gutter {
+  background: var(--term-bg) !important;
+  background-color: var(--term-bg) !important;
+}
+
+html[data-bg-image="true"] .docker-editor-footer {
+  background: color-mix(in srgb, var(--term-bg) 90%, transparent) !important;
+}
+
+/* Compose services: opaque */
+html[data-bg-image="true"] .docker-compose-services,
+html[data-bg-image="true"] .docker-compose-svc-row {
+  background: var(--term-bg) !important;
+  background-color: var(--term-bg) !important;
+}
+

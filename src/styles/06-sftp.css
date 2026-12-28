@@ -1,0 +1,1811 @@
+/* === SFTP search bar === */
+
+.sftp-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: auto;
+}
+
+.sftp-search-input {
+  width: 90px;
+  min-width: 0;
+  padding: 4px 6px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-family: var(--font-family);
+  transition: width 0.15s ease, border-color 0.15s ease;
+}
+
+.sftp-search-input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  width: 120px;
+}
+
+.sftp-search-spin {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--border-color);
+  border-top-color: var(--accent-primary);
+  border-radius: 50%;
+  animation: sftp-spin 0.6s linear infinite;
+  flex-shrink: 0;
+}
+
+.sftp-search-count {
+  font-size: var(--font-size-2xs);
+  color: var(--text-muted);
+  flex-shrink: 0;
+  min-width: 16px;
+  text-align: center;
+}
+
+.sftp-depth-btn {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: var(--font-size-2xs);
+  font-family: var(--font-family);
+  padding: 3px 5px;
+  min-width: 22px;
+  text-align: center;
+  transition: all 0.12s ease;
+  flex-shrink: 0;
+}
+
+.sftp-depth-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+@keyframes sftp-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* === SFTP search results panel === */
+
+.sftp-search-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.sftp-search-list {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.sftp-search-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  min-height: 120px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.sftp-search-empty svg {
+  opacity: 0.25;
+}
+
+.sftp-search-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-bottom: 1px solid var(--border-color-light);
+  transition: background 0.1s ease;
+}
+
+.sftp-search-row:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.sftp-search-row-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.sftp-search-row-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-family);
+}
+
+.sftp-search-row-path {
+  flex-shrink: 0;
+  font-size: var(--font-size-2xs);
+  color: var(--text-muted);
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.7;
+}
+
+.sftp-search-hl {
+  background: var(--accent-primary);
+  color: #fff;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+/* Legacy search results (dropdown 鈥?kept for backward compat) */
+
+.sftp-search-results {
+position: absolute;
+top: 100%;
+right: 0;
+width: 300px;
+max-height: 200px;
+overflow-y: auto;
+background: var(--bg-secondary);
+border: 1px solid var(--border-color);
+border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+z-index: 100;
+box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.sftp-search-result-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-color-light);
+  transition: background 0.1s ease;
+}
+
+.sftp-search-result-item:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.sftp-search-result-item:last-child {
+  border-bottom: none;
+}
+
+.sftp-search-result-icon {
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.sftp-search-result-path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-family);
+  font-size: 11px;
+}
+
+.sftp-search-loading {
+  padding: 8px 12px;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* === SFTP Panel === */
+
+.sftp-view-container {
+flex: 1;
+display: flex;
+flex-direction: column;
+overflow: hidden;
+min-height: 0;
+}
+
+.sftp-view-container .sftp-panel {
+flex: 1 1 0;
+border-top: none;
+min-height: 0;
+height: auto;
+}
+
+/* 鍙充晶甯冨眬鏀惰捣鎬侊細SFTP 鍖烘敹涓?18px 绐勬潯锛屼粎鏄剧ず鎵嬫焺涓婄殑灞曞紑鎸夐挳 */
+.terminal-view.sftp-right .sftp-area.collapsed .sftp-panel {
+  display: none;
+}
+
+.terminal-view.sftp-right .sftp-area.collapsed .sftp-resize-handle {
+  width: 100%;
+  cursor: pointer;
+}
+
+.terminal-view.sftp-right .sftp-area.collapsed .sftp-resize-handle::before {
+  display: none;
+}
+
+/* 鎵嬫焺涓婄殑灞曞紑/鏀惰捣鎸夐挳锛堟偓娴簬闈㈡澘宸︾紭涓ぎ锛?*/
+.sftp-handle-toggle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: var(--bg-secondary);
+  color: var(--text-muted);
+  font-size: var(--font-size-2xs);
+  line-height: 1;
+  cursor: pointer;
+  /* 必须低于 .command-bar(30)：命令栏内弹框（填写参数等）要盖住此把手；
+     同层时 DOM 靠后的把手会反而压住弹框（非全屏窗口下可见） */
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.sftp-handle-toggle:hover {
+  background: var(--bg-hover);
+  color: var(--accent-primary);
+}
+
+/* SFTP 闈㈡澘鍖哄煙瀹瑰櫒锛氬簳閮ㄦā寮忕旱鎺掞紙鎵嬫焺鍦ㄤ笂锛夛紱鍙充晶妯″紡妯帓锛堟墜鏌勫湪宸︼級 */
+.sftp-area {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+/* 缁堢涓讳綋 + 鍛戒护鏍忓寘瑁瑰眰锛氫袱绉嶆ā寮忎笅閮藉崰婊″墿浣欑┖闂?*/
+.tv-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* 鍙充晶甯冨眬锛歡rid 缃戞牸 鈥斺€?缁堢鍗犲乏銆丼FTP 鍗犲彸銆佸懡浠ゆ爮閫氭爮搴曢儴銆?
+   涓嶇敤 flex-wrap锛氬琛屾椂 align-content:stretch 浼氭妸鍓╀綑楂樺害鍧囧垎缁欏悇琛岋紝
+   瀵艰嚧鍛戒护鏍忚鍗犲崐灞忋€佺粓绔鍘嬫墎鍑虹幇鐧藉睆 */
+.terminal-view.sftp-right {
+  display: grid;
+  /* 终端列保底 480px：命令栏全元素的最小可用宽度，SFTP 再宽也挤不变形 */
+  grid-template-columns: minmax(480px, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.terminal-view.sftp-right .tv-main {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.terminal-view.sftp-right .sftp-area {
+  grid-column: 2;
+  /* 璺ㄨ秺缁堢琛屼笌鍛戒护鏍忚锛氶潰鏉垮欢浼稿埌绐楀彛搴曢儴锛堢姸鎬佹爮涓婃部锛?*/
+  grid-row: 1 / 3;
+}
+
+/* 鍛戒护鏍忓彧鍗犵粓绔垪锛堢涓€鍒楋級100% 瀹藉害锛屼笌缁堢鍙崇紭瀵归綈 */
+.terminal-view.sftp-right .command-bar {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+/* 右侧布局：面板收起时折叠条脱离文档流、悬浮在右边缘，不再占列宽，
+   终端与命令栏自动占满整宽，消除折叠后残留的空白列 */
+.terminal-view.sftp-right .sftp-area.collapsed {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 0;                 /* 折叠时不占列宽 */
+  z-index: 25;
+  /* 仅让展开按钮可点，避免遮住命令栏右端的按钮 */
+  pointer-events: none;
+}
+
+/* 悬浮展开按钮：完全贴合窗口右缘，尺寸/边框与展开态按钮完全一致 */
+.terminal-view.sftp-right .sftp-area.collapsed .sftp-handle-toggle {
+  pointer-events: auto;
+  left: auto;
+  right: 0;
+  transform: translateY(-50%);
+}
+
+/* ===== 底部布局 SFTP ===== */
+
+/* 编辑态路径输入框限宽（编辑是瞬时状态），面包屑仍 flex:1 铺满，
+   避免工具栏中部出现死空白把按钮组推成孤岛。
+   收起态零残留（display:none），展开入口在标题栏 SFTP 开关按钮 */
+.terminal-view:not(.sftp-right) .sftp-area-bottom .sftp-path-input-wrap {
+  max-width: 520px;
+}
+
+.terminal-view.sftp-right .sftp-area {
+  flex-direction: row;
+}
+
+/* 鍙充晶妯″紡锛氭墜鏌勫彉涓虹珫鍚戠儹鍖猴紙宸﹀彸鍚勮 4px 渚夸簬鍛戒腑锛?*/
+.terminal-view.sftp-right .sftp-resize-handle {
+  height: auto;
+  width: 0;
+  cursor: col-resize;
+  background: transparent;
+  border-top: none;
+}
+.terminal-view.sftp-right .sftp-resize-handle::after {
+  content: none;
+}
+
+.terminal-view.sftp-right .sftp-resize-handle::before {
+  top: 0;
+  bottom: 0;
+  left: -4px;
+  right: -4px;
+}
+
+/* 鍙充晶妯″紡锛氶潰鏉垮崰婊￠珮搴︼紝鍒嗗壊绾夸粠涓婅竟鍙樹负宸﹁竟 */
+.terminal-view.sftp-right .sftp-panel {
+  height: 100%;
+  flex: 1;
+  min-width: 0;
+  border-top: none;
+  border-left: 1px solid var(--border-color);
+}
+
+/* 鍙充晶妯″紡锛氱獎闈㈡澘涓嬪伐鍏锋爮鍏佽鎹㈣ */
+.terminal-view.sftp-right .sftp-toolbar {
+  flex-wrap: wrap;
+}
+
+.sftp-panel {
+display: flex;
+flex-direction: column;
+background: var(--bg-secondary);
+flex: 1;
+min-height: 0;
+flex-shrink: 0;
+min-width: 220px;
+overflow: hidden;
+border-top: 1px solid var(--border-color);
+}
+
+/* SFTP resize handle 鈥?cursor only, no visible bar */
+.sftp-resize-handle {
+  height: 6px;
+  width: 100%;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  cursor: row-resize;
+  flex-shrink: 0;
+  position: relative;
+}
+/* 中间抓手：提示此处可拖动 */
+.sftp-resize-handle::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 32px;
+  height: 2px;
+  transform: translate(-50%, -50%);
+  border-radius: 1px;
+  background: var(--text-muted);
+  opacity: 0.45;
+}
+.sftp-resize-handle:hover,
+.sftp-resize-handle.resizing {
+  background: color-mix(in srgb, var(--accent-primary) 22%, var(--bg-secondary));
+}
+.sftp-resize-handle:hover::after,
+.sftp-resize-handle.resizing::after {
+  opacity: 0.9;
+}
+.sftp-resize-handle::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  top: -3px;
+  bottom: -3px;
+}
+
+/* SFTP file icon */
+.sftp-file-icon {
+  flex-shrink: 0;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+/* SFTP 鏂嚎鎻愮ず鏉★細榛勮壊璀︾ず + 鍛煎惛鍦嗙偣 + 鎵嬪姩鍒锋柊鎸夐挳 */
+.sftp-disconnected-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  background: rgba(230, 162, 60, 0.12);
+  border-bottom: 1px solid rgba(230, 162, 60, 0.4);
+  color: #e6a23c;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.sftp-disconnected-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e6a23c;
+  animation: sftp-disconnected-pulse 1.2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes sftp-disconnected-pulse {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+.sftp-disconnected-text {
+  flex: 1;
+}
+
+.sftp-disconnected-retry {
+  padding: 2px 10px;
+  border: 1px solid rgba(230, 162, 60, 0.5);
+  border-radius: 4px;
+  background: transparent;
+  color: #e6a23c;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.sftp-disconnected-retry:hover {
+  background: rgba(230, 162, 60, 0.15);
+}
+
+.sftp-toolbar {
+display: flex;
+align-items: center;
+gap: 2px;
+position: relative;
+  padding: 2px 4px;
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.sftp-path-input {
+  flex: 1;
+  padding: 4px 8px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-family: var(--font-family);
+}
+
+.sftp-path-input:focus {
+outline: none;
+border-color: var(--accent-primary);
+}
+
+/* 路径输入框容器（包裹 input + 自动补全下拉列表） */
+.sftp-path-input-wrap {
+position: relative;
+flex: 1;
+display: flex;
+}
+
+/* 路径自动补全下拉列表 */
+.sftp-path-autocomplete {
+position: absolute;
+top: 100%;
+left: 0;
+right: 0;
+z-index: 1000;
+max-height: 200px;
+overflow-y: auto;
+background: var(--bg-elevated, var(--bg-primary));
+border: 1px solid var(--border-color);
+border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.sftp-path-autocomplete-item {
+display: flex;
+align-items: center;
+gap: 6px;
+padding: 5px 10px;
+font-size: 12px;
+color: var(--text-primary);
+cursor: pointer;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+.sftp-path-autocomplete-item:hover {
+background: var(--bg-hover, rgba(255, 255, 255, 0.06));
+}
+
+.sftp-path-autocomplete-item.active {
+background: var(--accent-primary-dim, rgba(74, 158, 255, 0.15));
+color: var(--accent-primary, #4a9eff);
+}
+
+/* 璺緞闈㈠寘灞戯細涓?.sftp-path-input 鐩稿悓鐨?flex:1 鍗犱綅锛屽搴︽亽瀹氫笉鎸ゅ帇鍙充晶鎺т欢 */
+/* 路径过长时面包屑自身横向滚动，保证右侧编辑/收藏图标永不被挤出（滚动条隐藏，可横向滑动看全路径） */
+.sftp-crumb-scroll {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+.sftp-crumb-wrap { flex-shrink: 0; }
+/* 隐藏测量行：绝对定位不参与布局，仅为折叠算法提供各段真实宽度 */
+.sftp-crumb-measure {
+  position: absolute;
+  top: -9999px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  visibility: hidden;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.sftp-crumb-ell-wrap { position: relative; display: inline-flex; flex-shrink: 0; }
+.sftp-crumb-ellipsis {
+  padding: 1px 6px;
+  margin: 0 2px;
+  border-radius: 3px;
+  color: var(--text-muted);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+.sftp-crumb-ellipsis:hover { background: var(--bg-hover); color: var(--text-primary); }
+.sftp-crumb-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 1100;
+  min-width: 170px;
+  max-width: 380px;
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 4px;
+  background: var(--bg-elevated, var(--bg-secondary));
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+.sftp-crumb-menu-item {
+  padding: 5px 8px;
+  font-size: 12px;
+  color: var(--text-primary);
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sftp-crumb-menu-item:hover { background: var(--bg-hover); }
+.sftp-crumb-menu-copy {
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-color);
+  color: var(--accent-primary);
+}
+.sftp-crumb-edit, .sftp-crumb-star { flex-shrink: 0; }
+
+.sftp-breadcrumbs {
+  flex: 1;
+  min-width: 0;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* 鏈楂樹寒涓哄綋鍓嶇洰褰曪紝鍏朵綑娈佃惤鍙偣鍑昏烦杞?*/
+.sftp-crumb-wrap {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.sftp-crumb {
+  font-size: 12px;
+  font-family: var(--font-family);
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 2px 3px;
+  border-radius: 3px;
+}
+
+.sftp-crumb:hover {
+  color: var(--accent-primary);
+  background: var(--bg-hover);
+}
+
+.sftp-crumb.current {
+  color: var(--text-primary);
+  font-weight: 600;
+  cursor: default;
+}
+
+.sftp-crumb.current:hover {
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.sftp-crumb-sep {
+  color: var(--text-muted);
+  font-size: 11px;
+  margin: 0 1px;
+  user-select: none;
+}
+
+/* 闈㈠寘灞戝熬閮ㄧ紪杈戞寜閽細鐐瑰嚮杩涘叆鎵嬪姩杈撳叆璺緞妯″紡 */
+.sftp-crumb-edit {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.sftp-crumb-edit:hover {
+  color: var(--accent-primary);
+  background: var(--bg-hover);
+}
+
+/* 鎺掑簭鑿滃崟锛歱ortal 鍒?body锛宖ixed 瀹氫綅瀵归綈鎺掑簭鎸夐挳涓嬬紭 */
+.sftp-sort-menu {
+  position: fixed;
+  z-index: 3000;
+  min-width: 150px;
+  padding: 4px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* === SFTP 远程搜索高级过滤弹层 === */
+.sftp-search-opts {
+  position: fixed;
+  z-index: 3000;
+  width: 260px;
+  padding: 8px 10px 10px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sftp-opts-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sftp-opts-label {
+  flex-shrink: 0;
+  width: 58px;
+  font-size: 11.5px;
+  color: var(--text-secondary, var(--text-color));
+}
+.sftp-opts-row input {
+  flex: 1;
+  min-width: 0;
+  height: 26px;
+  padding: 0 8px;
+  font-size: 12px;
+  color: var(--text-color);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  outline: none;
+}
+.sftp-opts-row input:focus {
+  border-color: var(--accent-primary);
+}
+.sftp-opts-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 2px;
+}
+.sftp-opts-clear {
+  height: 26px;
+  padding: 0 10px;
+  font-size: 11.5px;
+  color: var(--text-secondary, var(--text-color));
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.sftp-opts-clear:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+.sftp-opts-apply {
+  height: 26px;
+  padding: 0 12px;
+  font-size: 11.5px;
+  color: #fff;
+  background: var(--accent-primary);
+  border: 1px solid var(--accent-primary);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.sftp-opts-apply:hover {
+  filter: brightness(1.1);
+}
+/* 过滤条件激活时漏斗按钮高亮 */
+.sftp-depth-btn.sftp-opts-active {
+  color: var(--accent-primary);
+  border-color: color-mix(in srgb, var(--accent-primary) 55%, var(--border-color));
+  background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
+}
+
+/* === 工具栏"更多"菜单（低频操作收纳） === */
+.sftp-more-menu {
+  position: fixed;
+  z-index: 3000;
+  min-width: 160px;
+  padding: 4px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+.sftp-more-active {
+  color: var(--accent-primary);
+  border-color: color-mix(in srgb, var(--accent-primary) 55%, var(--border-color));
+  background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
+}
+
+/* === 搜索过滤弹层：深度勾选组 === */
+.sftp-depth-options {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+}
+.sftp-depth-opt {
+  flex: 1;
+  height: 24px;
+  font-size: 11px;
+  color: var(--text-secondary, var(--text-color));
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  cursor: pointer;
+  padding: 0 2px;
+}
+.sftp-depth-opt:hover {
+  border-color: var(--accent-primary);
+}
+.sftp-depth-opt-active {
+  color: #fff;
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+/* === 面包屑行首"上级目录"按钮 === */
+.sftp-crumb-up {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-right: 4px;
+  color: var(--text-muted);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.sftp-crumb-up:hover {
+  color: var(--accent-primary);
+  background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
+}
+
+/* 面包屑尾部收藏星标：空心=未收藏，实心琥珀=已收藏（与欢迎页收藏同色系） */
+.sftp-crumb-star {
+  flex-shrink: 0;
+  padding: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: 3px;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.sftp-crumb-star:hover {
+  color: var(--accent-warning);
+  background: var(--bg-hover);
+}
+.sftp-crumb-star.active {
+  color: var(--accent-warning);
+}
+
+/* === ".." 上级目录虚拟条目：弱化展示，单击返回上级 === */
+.sftp-row-parent {
+  cursor: pointer;
+}
+.sftp-row-parent:hover {
+  background: var(--bg-hover);
+}
+.sftp-row-parent .sftp-col-name {
+  color: var(--text-muted);
+}
+.sftp-parent-hint {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+/* === SFTP 目录书签弹层 === */
+.sftp-bookmark-menu {
+  position: fixed;
+  z-index: 3000;
+  width: 290px;
+  padding: 6px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+}
+.sftp-bookmark-list {
+  max-height: 300px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.sftp-bookmark-empty {
+  padding: 14px 8px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  text-align: center;
+}
+.sftp-bookmark-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  padding: 0 6px 0 8px;
+  font-size: 12px;
+  color: var(--text-color);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.sftp-bookmark-item:hover {
+  background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
+}
+.sftp-bookmark-current {
+  color: var(--accent-primary);
+}
+.sftp-bookmark-icon {
+  flex-shrink: 0;
+  opacity: 0.65;
+}
+.sftp-bookmark-path {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+.sftp-bookmark-remove {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+.sftp-bookmark-item:hover .sftp-bookmark-remove {
+  opacity: 1;
+}
+.sftp-bookmark-remove:hover {
+  color: var(--accent-danger);
+  background: color-mix(in srgb, var(--accent-danger) 12%, transparent);
+}
+
+.sftp-sort-menu-title {
+  font-size: 11px;
+  color: var(--text-muted);
+  padding: 4px 12px 6px;
+  user-select: none;
+}
+
+.sftp-sort-menu .ctx-item {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.sftp-sort-menu .ctx-item.ctx-active {
+  color: var(--accent-primary);
+  background: var(--bg-hover);
+}
+
+.sftp-sort-menu-sep {
+  height: 1px;
+  background: var(--border-color);
+  margin: 4px 8px;
+}
+
+.sftp-sort-check {
+  margin-left: auto;
+  font-size: 11px;
+}
+
+.sftp-search-input {
+  width: 90px;
+  min-width: 0;
+  padding: 4px 6px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-family: var(--font-family);
+  transition: width 0.15s ease, border-color 0.15s ease;
+}
+
+.sftp-search-input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  width: 120px;
+}
+
+.sftp-icon-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+  transition: all 0.12s ease;
+  min-width: 24px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sftp-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.sftp-icon-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/* 开关类按钮激活态（如"跟随终端 cd"）：accent 前景 + 中性底，区分于普通图标钮 */
+.sftp-icon-btn.active {
+  color: var(--accent-primary);
+  background: var(--bg-active);
+}
+
+.sftp-icon-btn.active:hover {
+  color: var(--accent-primary);
+  background: var(--bg-hover);
+}
+
+/* 视觉隐藏但保留读屏语义（弹窗标题等） */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sftp-upload-wrap {
+  display: inline-flex;
+}
+
+.sftp-upload-btn {
+  padding: 4px 10px;
+  background: var(--accent-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: normal;
+  transition: opacity 0.12s ease;
+}
+
+.sftp-upload-btn:hover {
+  opacity: 0.85;
+}
+
+.sftp-upload-dropdown {
+  width: max-content;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  padding: 4px;
+}
+
+.sftp-upload-dd-item {
+  padding: 6px 12px;
+  font-size: 13px;
+  color: var(--text-primary);
+  cursor: pointer;
+  white-space: nowrap;
+  border-radius: var(--radius-sm);
+  transition: background 0.1s ease;
+}
+
+.sftp-upload-dd-item:hover {
+  background: var(--bg-hover);
+}
+
+/* 上传选择弹框 */
+.upload-picker-dialog {
+  max-width: 460px;
+  width: 90vw;
+}
+
+.upload-picker-section {
+  margin-bottom: 16px;
+}
+
+.upload-picker-section:last-child {
+  margin-bottom: 0;
+}
+
+.upload-picker-section-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.upload-picker-section-hint {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.upload-picker-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.upload-picker-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.upload-picker-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--accent-primary);
+}
+
+.upload-picker-btn-icon {
+  display: flex;
+  align-items: center;
+  color: var(--accent-primary);
+}
+
+.upload-picker-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.upload-picker-history-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.1s ease;
+}
+
+.upload-picker-history-item:hover {
+  background: var(--bg-hover);
+}
+
+.upload-picker-history-icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.upload-picker-history-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.upload-picker-history-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.upload-picker-history-path {
+  font-size: 11px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+}
+
+.upload-picker-history-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  flex-shrink: 0;
+}
+
+.upload-picker-history-count {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent-primary);
+}
+
+.upload-picker-history-time {
+  font-size: var(--font-size-2xs);
+  color: var(--text-muted);
+}
+
+.upload-picker-history-remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: transparent;
+  border-radius: 4px;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 0.1s ease, background 0.1s ease;
+}
+
+.upload-picker-history-item:hover .upload-picker-history-remove {
+  opacity: 1;
+}
+
+.upload-picker-history-remove:hover {
+  background: var(--bg-hover);
+  color: var(--accent-danger);
+}
+
+.upload-picker-empty {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  padding: 16px 0;
+}
+
+.sftp-main {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sftp-tree {
+  width: 160px;
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.sftp-tree-resizer {
+  width: 4px;
+  cursor: col-resize;
+  flex-shrink: 0;
+  background: transparent;
+}
+
+.sftp-tree-header {
+  padding: 4px 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.sftp-tree-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.sftp-tree-node {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 4px;
+  font-size: 12px;
+  color: var(--text-primary);
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background 0.1s ease;
+  white-space: nowrap;
+}
+
+.sftp-tree-node:hover {
+  background: var(--bg-hover);
+}
+
+.sftp-tree-node.active {
+  background: rgba(122, 162, 247, 0.15);
+  color: var(--accent-primary);
+}
+
+.sftp-tree-arrow {
+  font-size: var(--font-size-2xs);
+  width: 12px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.sftp-tree-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sftp-file-area {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  position: relative;
+}
+
+/* SFTP 鎷栨嫿涓婁紶閬僵锛氭枃浠舵偓娴簬闈㈡澘鏃堕珮浜暣涓枃浠跺尯锛屾彁绀洪噴鏀句互涓婁紶 */
+.sftp-drop-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: rgba(74, 158, 255, 0.10);
+  border: 2px dashed var(--accent-primary);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.sftp-drop-overlay-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--accent-primary);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  max-width: 90%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 妯悜婊氬姩瀹瑰櫒锛氳〃澶翠笌鍒楄〃鍖呭湪鍚屼竴瀹瑰櫒鍐咃紝妯悜婊氬姩鏃惰〃澶翠笌鍐呭淇濇寔瀵归綈 */
+.sftp-hscroll {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* 鍒楀唴瀹瑰眰锛氱獎闈㈡澘鏃舵寜鍐呭鑷劧瀹藉害鎾戝紑锛坢in-width: max-content锛夛紝浜х敓妯悜婊氬姩 */
+.sftp-cols-inner {
+  flex: 1;
+  min-width: max-content;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.sftp-col-headers {
+  display: flex;
+  align-items: center;
+  /* 姘村钩鍐呰竟璺濅笌 .sftp-file-row(4px 8px) 淇濇寔涓€鑷达紝鍚﹀垯鍙冲榻愮殑澶у皬/鏃堕棿鍒楀ご涓庡唴瀹归敊浣?*/
+  padding: 3px 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.sftp-col-name {
+  /* 浼樺厛淇濊瘉鏂囦欢鍚嶏細鏈€灏?110px 涓嶈鍘嬬缉锛岄潰鏉垮彉绐勬椂鐢卞ぇ灏?鏃堕棿鍒楁孩鍑轰骇鐢熸í鍚戞粴鍔?*/
+  flex: 1 0 110px;
+  min-width: 110px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sftp-col-perm {
+  width: 76px;
+}
+
+/* 鎵€鏈夎€呭垪瀹屾暣灞曠ず锛堜笉鎴柇鐪佺暐锛夛紝瓒呴暱鏃惰嚜鐒舵孩鍑鸿竟鐣屼絾涓嶉伄鎸＄偣鍑?*/
+.sftp-col-owner {
+  width: 110px;
+  white-space: nowrap;
+}
+
+/* 澶у皬/淇敼鏃堕棿鍒楃粺涓€灞呭乏瀵归綈锛堜笌琛ㄥご涓€鑷达級 */
+.sftp-col-size {
+  width: 72px;
+  flex-shrink: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.sftp-col-modified {
+  width: 116px;
+  flex-shrink: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.sftp-file-list {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+  outline: none;
+}
+
+/* === 卡片视图（容器现仅负责滚动，行网格由 .sftp-grid-row 承载以支持虚拟滚动） === */
+.sftp-grid-container {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  outline: none;
+  padding: 6px;
+}
+
+.sftp-grid-row {
+  display: grid;
+  gap: 4px;
+  height: 72px; /* 虚拟滚动固定行高，与 JS CARD_ROW_H 一致 */
+}
+
+.sftp-grid-row .sftp-grid-item {
+  height: 100%;
+}
+
+.sftp-grid-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 4px 5px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.1s ease, border-color 0.1s ease;
+}
+
+.sftp-grid-item:hover {
+  background: var(--bg-hover);
+}
+
+.sftp-grid-item.selected {
+  background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
+  border-color: color-mix(in srgb, var(--accent-primary) 40%, transparent);
+}
+
+.sftp-grid-parent .sftp-grid-icon {
+  color: var(--accent-primary);
+}
+
+.sftp-grid-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sftp-grid-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.sftp-grid-name {
+  font-size: 11px;
+  color: var(--text-primary);
+  word-break: break-all;
+  max-width: 100%;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.3;
+  margin-top: 3px;
+}
+
+.sftp-grid-name input.sftp-inline-rename {
+width: 160px;
+font-size: 12px;
+text-align: center;
+padding: 1px 3px;
+border: 1px solid var(--accent-primary);
+border-radius: 3px;
+background: var(--bg-primary);
+color: var(--text-primary);
+outline: none;
+}
+
+
+.sftp-file-row {
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;
+  font-size: 12px;
+  color: var(--text-primary);
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background 0.1s ease;
+  /* 虚拟滚动要求固定行高（与 JS ROW_H=26 一致） */
+  height: 26px;
+  box-sizing: border-box;
+}
+
+/* 斑马纹按逻辑行号加类（虚拟滚动下 nth-child 会随窗口漂移） */
+.sftp-file-row.stripe {
+  background: color-mix(in srgb, var(--text-primary) 2%, transparent);
+}
+
+.sftp-file-row:hover {
+  background: var(--bg-hover);
+}
+
+.sftp-file-row.selected {
+  background: rgba(122, 162, 247, 0.2);
+}
+
+.sftp-file-row .sftp-col-name.is-dir {
+  color: var(--accent-primary);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.sftp-file-row .sftp-col-name:not(.is-dir) {
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.sftp-file-row .sftp-col-perm {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.sftp-file-row .sftp-col-owner {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.sftp-file-row .sftp-col-size {
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.sftp-file-row .sftp-col-modified {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.sftp-empty {
+  padding: 20px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.sftp-status-bar {
+  padding: 2px 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--bg-tertiary);
+  border-top: 1px solid var(--border-color);
+  flex-shrink: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* SFTP context menu 鈥?fixed positioning at mouse viewport coordinates */
+.sftp-context-menu {
+position: fixed;
+z-index: 9999;
+background: var(--bg-secondary);
+border: 1px solid var(--border-color);
+border-radius: var(--radius-sm);
+box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+min-width: 168px;
+padding: 4px;
+}
+
+.sftp-context-menu .ctx-item {
+padding: 6px 12px;
+font-size: 13px;
+border-radius: var(--radius-sm);
+display: flex;
+align-items: center;
+gap: 8px;
+color: var(--text-primary);
+cursor: pointer;
+transition: background 0.1s ease;
+}
+
+.sftp-context-menu .ctx-item:hover {
+background: var(--bg-hover);
+}
+
+.sftp-context-menu .ctx-item.ctx-disabled {
+color: var(--text-muted);
+cursor: default;
+pointer-events: none;
+opacity: 0.5;
+}
+
+.sftp-context-menu .ctx-item.ctx-danger {
+color: var(--accent-danger);
+}
+
+.sftp-context-menu .ctx-item.ctx-danger:hover {
+background: rgba(255, 69, 58, 0.12);
+}
+
+.sftp-context-menu .ctx-divider {
+height: 0;
+border: none;
+border-top: 1px solid var(--border-color);
+margin: 4px 8px;
+}
+
+/* 标签右键菜单：颜色选择行 */
+.sftp-context-menu .ctx-item.ctx-color-row {
+gap: 6px;
+cursor: default;
+}
+
+.sftp-context-menu .ctx-item.ctx-color-row:hover {
+background: transparent;
+}
+
+.ctx-color-label {
+font-size: 12px;
+color: var(--text-secondary);
+margin-right: 2px;
+}
+
+.ctx-color-swatch {
+width: 16px;
+height: 16px;
+border-radius: 50%;
+border: 1px solid var(--border-color);
+cursor: pointer;
+padding: 0;
+transition: transform 0.1s ease;
+}
+
+.ctx-color-swatch:hover {
+transform: scale(1.18);
+}
+
+.ctx-color-clear {
+background: transparent !important;
+color: var(--text-secondary);
+font-size: 12px;
+line-height: 1;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+/* Permission cell hover */
+.sftp-perm-cell {
+cursor: pointer;
+transition: color 0.1s ease;
+}
+
+.sftp-perm-cell:hover {
+  color: var(--accent-primary) !important;
+  text-decoration: underline;
+}
+
+/* External program selector dialog */
+.dialog-ext-program {
+  width: 440px;
+}
+
+.ext-program-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+/* Chmod dialog */
+.dialog-chmod {
+width: 380px;
+}
+
+.chmod-input-row {
+display: flex;
+align-items: center;
+gap: 8px;
+margin-bottom: 16px;
+}
+
+.chmod-input-row label {
+font-size: 13px;
+color: var(--text-secondary);
+white-space: nowrap;
+}
+
+.chmod-octal-input {
+width: 80px !important;
+padding: 6px 10px !important;
+background: var(--bg-primary) !important;
+border: 1px solid var(--border-color) !important;
+border-radius: var(--radius-sm) !important;
+color: var(--text-primary) !important;
+font-size: 14px !important;
+font-family: var(--font-family) !important;
+text-align: center;
+}
+
+.chmod-grid {
+display: grid;
+grid-template-columns: 80px 1fr 1fr 1fr;
+gap: 0;
+margin-bottom: 12px;
+}
+
+.chmod-col-header {
+text-align: center;
+font-size: 12px;
+color: var(--text-muted);
+padding: 6px 4px;
+border-bottom: 1px solid var(--border-color);
+}
+
+.chmod-label {
+font-size: 12px;
+color: var(--text-secondary);
+padding: 8px 4px;
+border-bottom: 1px solid var(--border-color-light);
+}
+
+.chmod-cell {
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 8px 4px;
+border-bottom: 1px solid var(--border-color-light);
+}
+
+.chmod-cell input[type="checkbox"] {
+width: 16px;
+height: 16px;
+cursor: pointer;
+}
+
+.chmod-preview {
+font-size: 13px;
+color: var(--text-secondary);
+margin-top: 8px;
+}
+
+.chmod-preview code {
+font-family: var(--font-family);
+color: var(--accent-primary);
+font-size: 14px;
+font-weight: normal;
+}
+

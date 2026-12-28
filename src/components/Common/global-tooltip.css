@@ -1,0 +1,27 @@
+/* 全局自定义 tooltip：替代原生 title 系统提示 */
+
+.global-tooltip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 10050;
+  max-width: 360px;
+  padding: 5px 9px;
+  background: var(--bg-tertiary, #2c2c2e);
+  border: 1px solid var(--border-color, #38383a);
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  color: var(--text-primary);
+  font-size: 12px;
+  line-height: 1.55;
+  font-family: var(--font-family);
+  white-space: pre-line;
+  word-break: break-all;
+  pointer-events: none;
+  animation: gt-in 0.12s ease;
+}
+
+@keyframes gt-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+src-tauri/target/
+# Playwright MCP 浏览器工具产物（截图 / 控制台日志）
+.playwright-mcp/
+# 本地构建的便携版产物
+dist_portable/
+# 本地环境与编辑器配置
+.env*
+.idea/
+.vscode/

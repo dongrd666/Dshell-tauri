@@ -1,0 +1,79 @@
+[package]
+name = "Dshell"
+version = "1.1.0"
+description = "Dshell - SSH/Terminal client (Tauri v2 + React)"
+authors = ["Dshell contributors"]
+license = "MIT"
+edition = "2021"
+rust-version = "1.75"
+
+[lib]
+name = "dshell_tauri_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+tauri-plugin-shell = "2"
+tauri-plugin-clipboard-manager = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "io-util", "net", "time", "fs"] }
+russh = "0.49"
+russh-keys = "0.49"
+ssh-key = "0.6"
+russh-sftp = "2"
+sysinfo = "0.33"
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+chacha20poly1305 = "0.10"
+base64 = "0.22"
+encoding_rs = "0.8"
+zeroize = "1"
+rand = "0.8"
+directories = "5"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+async-trait = "0.1"
+futures = "0.3"
+# SOCKS5 proxy tunnelling for SSH/Telnet.
+tokio-socks = "0.5"
+# CancellationToken for cooperative task cancellation.
+tokio-util = "0.7"
+# Cross-platform serial port access for Serial sessions.
+serialport = "4"
+# AI / LLM: HTTP client for OpenAI-compatible and Anthropic APIs.
+reqwest = { version = "0.12", features = ["json", "stream"] }
+# MCP server（供外部 AI Agent 通过 Streamable HTTP 调用 Dshell 的会话能力）
+rmcp = { version = "3", features = ["server", "macros", "schemars", "elicitation", "transport-streamable-http-server", "transport-io", "transport-async-rw"] }
+axum = "0.8"
+schemars = "1"
+# Encoding/decoding for ZMODEM CRC and other binary protocols.
+# (CRC functions are implemented inline; no extra crate needed.)
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_System_DataExchange", "Win32_System_Memory", "Win32_Foundation", "Win32_System_Threading", "Win32_System_Diagnostics_ToolHelp"] }
+# Win11 Mica 材质标题栏
+window-vibrancy = "0.6"
+# Serial port enumeration on Windows (built into serialport on other platforms).
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
+
+[profile.dev]
+opt-level = 0
+debug = 0
+debug-assertions = false
+overflow-checks = false
+codegen-units = 256
+lto = false
+panic = "abort"

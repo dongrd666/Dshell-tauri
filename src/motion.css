@@ -1,0 +1,181 @@
+/* ============================================================
+   全局动效系统（集中管理）
+   原则：
+   - 只动 transform / opacity（GPU 合成，低配机无压力）
+   - 时长 120-300ms，进场 ease-out
+   - 禁用 backdrop-filter / 模糊 / 渐变（性能红线）
+   ============================================================ */
+
+/* ---------- 通用 keyframes ---------- */
+@keyframes motion-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes motion-dialog-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes motion-menu-in {
+  from { opacity: 0; transform: translateY(-3px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes motion-item-in {
+  from { opacity: 0; transform: translateY(2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- 1. 弹框统一出入场 ----------
+   所有 .dialog-overlay 挂载时：遮罩淡入 + 面板轻微上浮缩放 */
+.dialog-overlay {
+  animation: motion-fade-in 0.15s ease-out;
+}
+
+.dialog-overlay > * {
+  animation: motion-dialog-in 0.16s ease-out;
+}
+
+/* ---------- 2. 右键菜单 / 下拉微动效 ----------
+   transform-origin 顶部对齐：从"手底下"展开 */
+.sftp-context-menu,
+.cmd-popup {
+  animation: motion-menu-in 0.12s ease-out;
+  transform-origin: center top;
+}
+
+/* 向上展开的弹层（命令片段/历史命令）从底部生长 */
+.cmd-popup-up {
+  transform-origin: center bottom;
+}
+
+/* 标题栏下拉用 translateX(-50%) 定位，动画只做淡入避免覆盖定位 transform */
+.title-bar-dropdown {
+  animation: motion-fade-in 0.12s ease-out;
+}
+
+/* ---------- 3. 按钮按压反馈：按下轻微下沉，增强点击实感 ---------- */
+button:not(:disabled):active {
+  transform: translateY(0.5px);
+}
+
+/* ---------- 4. 标签切换内容过渡（进场淡入，不碰卸载/保活逻辑） ----------
+   必须复刻 .tab-content 的 flex column 布局：内部 .terminal-view / SftpView
+   等面板根依赖 flex:1 撑开高度，若此层是 block 会导致高度链断裂，
+   底部命令栏、SFTP 工具栏等被 overflow:hidden 裁掉 */
+.tab-fade-in {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  animation: motion-fade-in 0.12s ease-out;
+}
+
+/* ---------- 5. 数值/进度条平滑过渡：读数刷新不再跳变 ---------- */
+/* 进程列表 CPU/MEM mini 条 */
+.proc-cell-bar i {
+  transition: width 0.4s ease-out;
+}
+
+/* 服务器看板环形图弧线 */
+.ring-chart-arc {
+  transition: stroke-dashoffset 0.5s ease-out;
+}
+
+/* ---------- 6. 欢迎页连接列表级联入场（首屏 stagger） ---------- */
+.welcome-card {
+  animation: motion-item-in 0.18s ease-out backwards;
+}
+
+/* 前 8 项逐个延迟 30ms 级联，第 9 项起不再延迟，避免长列表等待 */
+.welcome-card:nth-child(1) { animation-delay: 0.03s; }
+.welcome-card:nth-child(2) { animation-delay: 0.06s; }
+.welcome-card:nth-child(3) { animation-delay: 0.09s; }
+.welcome-card:nth-child(4) { animation-delay: 0.12s; }
+.welcome-card:nth-child(5) { animation-delay: 0.15s; }
+.welcome-card:nth-child(6) { animation-delay: 0.18s; }
+.welcome-card:nth-child(7) { animation-delay: 0.21s; }
+.welcome-card:nth-child(8) { animation-delay: 0.24s; }
+
+/* ---------- 7. 目录树展开过渡（数据库表树子级挂载时淡入） ---------- */
+.db-tb-tree-children {
+  animation: motion-item-in 0.12s ease-out;
+}
+
+/* ---------- 8. 连接状态呼吸光环：连接成功的指示灯向外扩散一圈淡绿光晕 ----------
+   只动 transform/opacity（GPU 合成）；::after 不影响原有 box-shadow 常亮效果 */
+@keyframes motion-dot-halo {
+  0% { transform: scale(0.6); opacity: 0.75; }
+  70%, 100% { transform: scale(1.9); opacity: 0; }
+}
+
+.tab-status-dot.dot-connected::after,
+.conn-dot.dot-connected::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent-success);
+  animation: motion-dot-halo 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+/* 未连接但会话存在（连接中/已断开）：更快的呼吸闪烁提示状态不稳定 */
+@keyframes motion-dot-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.tab-status-dot.dot-connecting {
+  animation: motion-dot-blink 1.2s ease-in-out infinite;
+}
+
+/* ---------- 9. 侧边栏进度条宽度平滑：读数刷新不再跳变 ---------- */
+.stat-row-bar-fill,
+.disk-row-bg {
+  transition: width 0.6s ease-out, background 0.4s ease-out;
+}
+
+/* ---------- 10. 弹层骨架微光：加载占位条整体透明度脉动（无渐变绘制） ---------- */
+@keyframes motion-skeleton-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.25; }
+}
+
+.db-tb-skeleton-line {
+  height: 12px;
+  border-radius: 4px;
+  background: var(--bg-tertiary);
+  animation: motion-skeleton-pulse 1.1s ease-in-out infinite;
+}
+
+/* ---------- 11. 终端命令完成提示线：一次性向左淡出的细高亮线 ---------- */
+@keyframes term-done-flash {
+  0% { opacity: 0.9; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(0.2); }
+}
+
+.term-done-flash-line {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 6px;
+  height: 2px;
+  border-radius: 1px;
+  transform-origin: right center;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--accent-success) 30%, var(--accent-success) 70%, transparent);
+  animation: term-done-flash 0.9s ease-out forwards;
+}
+
+/* ---------- 12. 动效减弱偏好：全局兜底（无障碍规范） ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -8,6 +8,8 @@ Dshell 是一款现代化的一体化运维终端客户端，基于 **Rust + Tau
 
 集成了 SSH / 串口 / Telnet 终端、SFTP 文件管理、Docker 容器管理、MySQL / PostgreSQL / Redis 数据库操作、AI 运维助手、端口转发、ZMODEM 传输等运维全场景能力。
 
+![Dshell 欢迎页（深色主题）](./docs/screenshots/welcome-dark.png)
+
 
 ## 架构
 
@@ -243,6 +245,24 @@ src-tauri/target/release/dshell-tauri.exe
 ```bash
 npm run build                # tsc 类型检查 + vite build → dist/
 ```
+
+## 界面预览
+
+**设置 · 主题选择**
+
+![设置与主题选择](./docs/screenshots/settings-appearance.png)
+
+**浅色主题**
+
+![浅色主题欢迎页](./docs/screenshots/welcome-light.png)
+
+**海洋主题**
+
+![海洋主题欢迎页](./docs/screenshots/welcome-midnight.png)
+
+**AI 助手配置**
+
+![AI 助手配置页](./docs/screenshots/ai-settings.png)
 
 ## 已实现功能
 
